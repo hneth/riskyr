@@ -80,7 +80,7 @@ Changes since last release:
 
 # riskyr 0.4.0
 
-**riskyr 0.4.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on August 15, 2022. 
+**riskyr 0.4.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2022-08-15. 
 
 Changes since last release:  
 
@@ -144,7 +144,7 @@ Changes since last release:
 
 # riskyr 0.3.0
 
-**riskyr 0.3.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on March\ 23, 2021. 
+**riskyr 0.3.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2021-03-23.  
 
 Changes since last release:
 
@@ -226,7 +226,7 @@ Use the new `p_lwd` and `p_scale` arguments to allow scaling the widths of proba
 
 # riskyr 0.2.0
 
-**riskyr 0.2.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on January 03, 2019.
+**riskyr 0.2.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2019-01-03. 
 
 Changes since last release:  
 
@@ -336,6 +336,7 @@ Compute exact accuracy values (not approximations, when using `comp_accu_freq` o
 
 - `.onAttach`: Cast dice to display probabilistic (i.e., risk-related) start-up messages. 
 
+
 <!-- Previous version: --> 
 
 ---------- 
@@ -343,7 +344,7 @@ Compute exact accuracy values (not approximations, when using `comp_accu_freq` o
 
 # riskyr 0.1.0
 
-**riskyr 0.1.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on February 19, 2018. 
+**riskyr 0.1.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2018-02-19. 
 
 
 <!-- References: --> 
