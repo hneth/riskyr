@@ -314,7 +314,7 @@ $$
 
 See [Wikipedia: F1 score](https://en.wikipedia.org/wiki/F1_score) for details. 
 
-For many more additional scientific metrics that are defined on the basis of a 2x2\ matrix, see Section [4.\ Integration](https://www.frontiersin.org/articles/10.3389/fpsyg.2020.567817/full#h5) (e.g., Figure\ 6 and Table\ 3) of [Neth et al. (2021)](https://doi.org/10.3389/fpsyg.2020.567817).  
+For additional scientific metrics that are defined on the basis of a 2x2\ matrix, see Section [4.\ Integration](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.567817/full#s4) (e.g., Figure\ 6 and Table\ 3) of [Neth et al. (2021)](https://doi.org/10.3389/fpsyg.2020.567817).  
 
 
 ## References
@@ -331,12 +331,16 @@ _Judgment and Decision Making_, _12_, 344--368. <https://doi.org/10.1017/S193029
 (Available online: [pdf](https://jbaron.org/journal/17/17217/jdm17217.pdf) | [html](https://jbaron.org/journal/17/17217/jdm17217.html) | [R package](https://CRAN.R-project.org/package=FFTrees) ) 
 
 
+<!-- Links: -->
+
 Links to related Wikipedia articles:
 
 - [Confusion matrix](https://en.wikipedia.org/wiki/Confusion_matrix) 
 - [Matthews correlation coefficient](https://en.wikipedia.org/wiki/Matthews_correlation_coefficient)
 - [F1 score](https://en.wikipedia.org/wiki/F1_score) 
 
+
+<!-- Resources: -->
 
 ### Resources
 

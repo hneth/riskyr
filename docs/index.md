@@ -773,7 +773,7 @@ package:
 
 ------------------------------------------------------------------------
 
-\[`README.Rmd` updated on 2026-11-28 by [hn](https://neth.de).\]
+\[`README.Rmd` updated on 2026-11-30 by [hn](https://neth.de).\]
 
 [^1]: Simon, H.A. (1996). *The Sciences of the Artificial* (3rd ed.).
     The MIT Press, Cambridge, MA. (p. 132).

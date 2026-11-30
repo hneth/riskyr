@@ -4,6 +4,24 @@
 
 Creating riskyr scenarios and corresponding parameter collections.
 
+- [`init_num()`](https://hneth.github.io/riskyr/reference/init_num.md) :
+  Initialize basic numeric variables.
+- [`init_pal()`](https://hneth.github.io/riskyr/reference/init_pal.md) :
+  Initialize basic color information.
+- [`init_txt()`](https://hneth.github.io/riskyr/reference/init_txt.md) :
+  Initialize basic text elements.
+- [`num`](https://hneth.github.io/riskyr/reference/num.md) : List
+  current values of basic numeric variables.
+- [`popu`](https://hneth.github.io/riskyr/reference/popu.md) : A table
+  of cases (in the current population).
+- [`read_popu()`](https://hneth.github.io/riskyr/reference/read_popu.md)
+  : Read population data (from df) into a riskyr scenario (description).
+- [`txt`](https://hneth.github.io/riskyr/reference/txt.md) : Basic text
+  elements.
+- [`txt_TF`](https://hneth.github.io/riskyr/reference/txt_TF.md) :
+  Alternative text labels (TP, FN, FP, TN).
+- [`txt_org`](https://hneth.github.io/riskyr/reference/txt_org.md) :
+  List of original values of text elements.
 - [`FFTrees_riskyr()`](https://hneth.github.io/riskyr/reference/FFTrees_riskyr.md)
   : Convert from FFTrees to riskyr objects.
 - [`plot(`*`<riskyr>`*`)`](https://hneth.github.io/riskyr/reference/plot.riskyr.md)
@@ -20,82 +38,36 @@ Creating riskyr scenarios and corresponding parameter collections.
   : A collection of riskyr scenarios from various sources (as df).
 - [`scenarios`](https://hneth.github.io/riskyr/reference/scenarios.md) :
   A collection of riskyr scenarios from various sources (as list).
-- [`init_num()`](https://hneth.github.io/riskyr/reference/init_num.md) :
-  Initialize basic numeric variables.
-- [`init_pal()`](https://hneth.github.io/riskyr/reference/init_pal.md) :
-  Initialize basic color information.
-- [`init_txt()`](https://hneth.github.io/riskyr/reference/init_txt.md) :
-  Initialize basic text elements.
-- [`num`](https://hneth.github.io/riskyr/reference/num.md) : List
-  current values of basic numeric variables.
-- [`popu`](https://hneth.github.io/riskyr/reference/popu.md) : A table
-  of cases (in the current population).
-- [`read_popu()`](https://hneth.github.io/riskyr/reference/read_popu.md)
-  : Read population data (from df) into a riskyr scenario (description).
-- [`pal`](https://hneth.github.io/riskyr/reference/pal.md) : List
-  current values of scenario color palette.
-- [`pal_bw`](https://hneth.github.io/riskyr/reference/pal_bw.md) :
-  Alternative color palette for black-and-white (greyscale) graphs.
-- [`pal_bwp`](https://hneth.github.io/riskyr/reference/pal_bwp.md) :
-  Alternative color palette for black-and-white graphs (for printing
-  purposes).
-- [`pal_crisk`](https://hneth.github.io/riskyr/reference/pal_crisk.md) :
-  Color palette for cumulative risk curve.
-- [`pal_kn`](https://hneth.github.io/riskyr/reference/pal_kn.md) :
-  Alternative color palette for kn.
-- [`pal_mbw`](https://hneth.github.io/riskyr/reference/pal_mbw.md) :
-  Modern and reduced color palette (in green/blue/bw).
-- [`pal_mod`](https://hneth.github.io/riskyr/reference/pal_mod.md) :
-  Modern color palette (in green/blue/orange).
-- [`pal_org`](https://hneth.github.io/riskyr/reference/pal_org.md) :
-  Original color palette.
-- [`pal_rgb`](https://hneth.github.io/riskyr/reference/pal_rgb.md) :
-  Alternative color palette for graphs (with RGB colors).
-- [`pal_unikn`](https://hneth.github.io/riskyr/reference/pal_unikn.md) :
-  Alternative color palette for unikn.
-- [`pal_vir`](https://hneth.github.io/riskyr/reference/pal_vir.md) :
-  Alternative color palette using viridis colors.
-- [`txt`](https://hneth.github.io/riskyr/reference/txt.md) : Basic text
-  elements.
-- [`txt_TF`](https://hneth.github.io/riskyr/reference/txt_TF.md) :
-  Alternative text labels (TP, FN, FP, TN).
-- [`txt_org`](https://hneth.github.io/riskyr/reference/txt_org.md) :
-  List of original values of text elements.
 
-## Visualization
+## Frequencies
 
-Functions for creating graphical representations of riskyr scenarios.
+Lists and objects representing frequencies (i.e., various subsets of a
+population).
 
-- [`plot(`*`<box>`*`)`](https://hneth.github.io/riskyr/reference/plot.box.md)
-  : Plot a frequency box object
-- [`plot(`*`<riskyr>`*`)`](https://hneth.github.io/riskyr/reference/plot.riskyr.md)
-  : Plot a riskyr scenario.
-- [`plot_area()`](https://hneth.github.io/riskyr/reference/plot_area.md)
-  : Plot an area diagram of probabilities or frequencies.
-- [`plot_bar()`](https://hneth.github.io/riskyr/reference/plot_bar.md) :
-  Plot bar charts of population frequencies.
-- [`plot_cbar()`](https://hneth.github.io/riskyr/reference/plot_cbar.md)
-  : Plot cumulative risk dynamics (as bar chart)
-- [`plot_crisk()`](https://hneth.github.io/riskyr/reference/plot_crisk.md)
-  : Plot a cumulative risk curve.
-- [`plot_curve()`](https://hneth.github.io/riskyr/reference/plot_curve.md)
-  : Plot curves of selected values (e.g., PPV or NPV) as a function of
-  prevalence.
-- [`plot_fnet()`](https://hneth.github.io/riskyr/reference/plot_fnet.md)
-  : Plot frequency net diagram of frequencies and probabilities.
-- [`plot_icons()`](https://hneth.github.io/riskyr/reference/plot_icons.md)
-  : Plot an icon array of a population.
-- [`plot_mosaic()`](https://hneth.github.io/riskyr/reference/plot_mosaic.md)
-  : Plot a mosaic plot of population frequencies.
-- [`plot_plane()`](https://hneth.github.io/riskyr/reference/plot_plane.md)
-  : Plot a plane of selected values (e.g., PPV or NPV) as a function of
-  sensitivity and specificity.
-- [`plot_prism()`](https://hneth.github.io/riskyr/reference/plot_prism.md)
-  : Plot prism diagram of frequencies and probabilities.
-- [`plot_tab()`](https://hneth.github.io/riskyr/reference/plot_tab.md) :
-  Plot a 2 x 2 contingency table of population frequencies.
-- [`plot_tree()`](https://hneth.github.io/riskyr/reference/plot_tree.md)
-  : Plot a tree diagram of frequencies and probabilities.
+- [`freq`](https://hneth.github.io/riskyr/reference/freq.md) : List
+  current frequency information.
+- [`hi`](https://hneth.github.io/riskyr/reference/hi.md) : Frequency of
+  hits or true positives (TP).
+- [`mi`](https://hneth.github.io/riskyr/reference/mi.md) : Frequency of
+  misses or false negatives (FN).
+- [`fa`](https://hneth.github.io/riskyr/reference/fa.md) : Frequency of
+  false alarms or false positives (FP).
+- [`cr`](https://hneth.github.io/riskyr/reference/cr.md) : Frequency of
+  correct rejections or true negatives (TN).
+- [`N`](https://hneth.github.io/riskyr/reference/N.md) : Number of
+  individuals in the population.
+- [`cond_false`](https://hneth.github.io/riskyr/reference/cond_false.md)
+  : Number of individuals for which the condition is false.
+- [`cond_true`](https://hneth.github.io/riskyr/reference/cond_true.md) :
+  Number of individuals for which the condition is true.
+- [`dec_cor`](https://hneth.github.io/riskyr/reference/dec_cor.md) :
+  Number of individuals for which the decision is correct.
+- [`dec_err`](https://hneth.github.io/riskyr/reference/dec_err.md) :
+  Number of individuals for which the decision is erroneous.
+- [`dec_neg`](https://hneth.github.io/riskyr/reference/dec_neg.md) :
+  Number of individuals for which the decision is negative.
+- [`dec_pos`](https://hneth.github.io/riskyr/reference/dec_pos.md) :
+  Number of individuals for which the decision is positive.
 
 ## Probabilities
 
@@ -133,36 +105,6 @@ Lists and objects representing probability information.
   containing current accuracy information.
 - [`err`](https://hneth.github.io/riskyr/reference/err.md) : Error rate
   (err) as the probability of an incorrect decision.
-
-## Frequencies
-
-Lists and objects representing frequencies (i.e., various subsets of a
-population).
-
-- [`freq`](https://hneth.github.io/riskyr/reference/freq.md) : List
-  current frequency information.
-- [`N`](https://hneth.github.io/riskyr/reference/N.md) : Number of
-  individuals in the population.
-- [`cond_false`](https://hneth.github.io/riskyr/reference/cond_false.md)
-  : Number of individuals for which the condition is false.
-- [`cond_true`](https://hneth.github.io/riskyr/reference/cond_true.md) :
-  Number of individuals for which the condition is true.
-- [`dec_cor`](https://hneth.github.io/riskyr/reference/dec_cor.md) :
-  Number of individuals for which the decision is correct.
-- [`dec_err`](https://hneth.github.io/riskyr/reference/dec_err.md) :
-  Number of individuals for which the decision is erroneous.
-- [`dec_neg`](https://hneth.github.io/riskyr/reference/dec_neg.md) :
-  Number of individuals for which the decision is negative.
-- [`dec_pos`](https://hneth.github.io/riskyr/reference/dec_pos.md) :
-  Number of individuals for which the decision is positive.
-- [`hi`](https://hneth.github.io/riskyr/reference/hi.md) : Frequency of
-  hits or true positives (TP).
-- [`mi`](https://hneth.github.io/riskyr/reference/mi.md) : Frequency of
-  misses or false negatives (FN).
-- [`fa`](https://hneth.github.io/riskyr/reference/fa.md) : Frequency of
-  false alarms or false positives (FP).
-- [`cr`](https://hneth.github.io/riskyr/reference/cr.md) : Frequency of
-  correct rejections or true negatives (TN).
 
 ## Computation and conversion
 
@@ -229,6 +171,64 @@ and data/descriptions.
 - [`write_popu()`](https://hneth.github.io/riskyr/reference/write_popu.md)
   : Write a population table (data) from a riskyr scenario
   (description).
+
+## Visualization
+
+Functions for creating graphical representations of riskyr scenarios.
+
+- [`plot(`*`<box>`*`)`](https://hneth.github.io/riskyr/reference/plot.box.md)
+  : Plot a frequency box object
+- [`plot(`*`<riskyr>`*`)`](https://hneth.github.io/riskyr/reference/plot.riskyr.md)
+  : Plot a riskyr scenario.
+- [`plot_area()`](https://hneth.github.io/riskyr/reference/plot_area.md)
+  : Plot an area diagram of probabilities or frequencies.
+- [`plot_bar()`](https://hneth.github.io/riskyr/reference/plot_bar.md) :
+  Plot bar charts of population frequencies.
+- [`plot_cbar()`](https://hneth.github.io/riskyr/reference/plot_cbar.md)
+  : Plot cumulative risk dynamics (as bar chart)
+- [`plot_crisk()`](https://hneth.github.io/riskyr/reference/plot_crisk.md)
+  : Plot a cumulative risk curve.
+- [`plot_curve()`](https://hneth.github.io/riskyr/reference/plot_curve.md)
+  : Plot curves of selected values (e.g., PPV or NPV) as a function of
+  prevalence.
+- [`plot_fnet()`](https://hneth.github.io/riskyr/reference/plot_fnet.md)
+  : Plot frequency net diagram of frequencies and probabilities.
+- [`plot_icons()`](https://hneth.github.io/riskyr/reference/plot_icons.md)
+  : Plot an icon array of a population.
+- [`plot_mosaic()`](https://hneth.github.io/riskyr/reference/plot_mosaic.md)
+  : Plot a mosaic plot of population frequencies.
+- [`plot_plane()`](https://hneth.github.io/riskyr/reference/plot_plane.md)
+  : Plot a plane of selected values (e.g., PPV or NPV) as a function of
+  sensitivity and specificity.
+- [`plot_prism()`](https://hneth.github.io/riskyr/reference/plot_prism.md)
+  : Plot prism diagram of frequencies and probabilities.
+- [`plot_tab()`](https://hneth.github.io/riskyr/reference/plot_tab.md) :
+  Plot a 2 x 2 contingency table of population frequencies.
+- [`plot_tree()`](https://hneth.github.io/riskyr/reference/plot_tree.md)
+  : Plot a tree diagram of frequencies and probabilities.
+- [`pal`](https://hneth.github.io/riskyr/reference/pal.md) : List
+  current values of scenario color palette.
+- [`pal_bw`](https://hneth.github.io/riskyr/reference/pal_bw.md) :
+  Alternative color palette for black-and-white (greyscale) graphs.
+- [`pal_bwp`](https://hneth.github.io/riskyr/reference/pal_bwp.md) :
+  Alternative color palette for black-and-white graphs (for printing
+  purposes).
+- [`pal_crisk`](https://hneth.github.io/riskyr/reference/pal_crisk.md) :
+  Color palette for cumulative risk curve.
+- [`pal_kn`](https://hneth.github.io/riskyr/reference/pal_kn.md) :
+  Alternative color palette for kn.
+- [`pal_mbw`](https://hneth.github.io/riskyr/reference/pal_mbw.md) :
+  Modern and reduced color palette (in green/blue/bw).
+- [`pal_mod`](https://hneth.github.io/riskyr/reference/pal_mod.md) :
+  Modern color palette (in green/blue/orange).
+- [`pal_org`](https://hneth.github.io/riskyr/reference/pal_org.md) :
+  Original color palette.
+- [`pal_rgb`](https://hneth.github.io/riskyr/reference/pal_rgb.md) :
+  Alternative color palette for graphs (with RGB colors).
+- [`pal_unikn`](https://hneth.github.io/riskyr/reference/pal_unikn.md) :
+  Alternative color palette for unikn.
+- [`pal_vir`](https://hneth.github.io/riskyr/reference/pal_vir.md) :
+  Alternative color palette using viridis colors.
 
 ## Datasets
 

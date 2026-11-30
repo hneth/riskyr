@@ -7,8 +7,8 @@ cube](https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube
 
 **riskyr 0.6.0** was released [on
 CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. This
-version adds some functionality, but mostly improves robustness by
-reducing redundancy.
+version adds some functionality, but mostly improves robustness and
+reduces redundancy.
 
 Changes since last release:
 
@@ -16,33 +16,24 @@ Changes since last release:
 
 - Add `aux_line` argument to
   [`plot_curve()`](https://hneth.github.io/riskyr/reference/plot_curve.md)
-  for showing diagonal auxiliary lines (to compare PPV and NPV curves to
-  corresponding baselines).
+  for showing diagonal auxiliary lines (for comparing PPV and NPV curves
+  to corresponding baselines).
 
 - Add
   [`is_valid_freq_set()`](https://hneth.github.io/riskyr/reference/is_valid_freq_set.md)
   for verifying a set of 4 essential frequencies (`hi`, `mi`, `fa`,
   `cr`) — a frequency analog to
   [`is_valid_prob_set()`](https://hneth.github.io/riskyr/reference/is_valid_prob_set.md)
-  that (by default) also accepts exact (non-integer) frequencies.
+  — that (by default) also accepts exact (non-integer) frequencies.
 
 - Add input validation to functions computing frequencies and
   probabilities:
 
   - Functions computing metrics from frequencies (e.g.,
-    [`comp_accu_freq()`](https://hneth.github.io/riskyr/reference/comp_accu_freq.md),
-    [`comp_prob_freq()`](https://hneth.github.io/riskyr/reference/comp_prob_freq.md),
-    [`comp_freq_freq()`](https://hneth.github.io/riskyr/reference/comp_freq_freq.md),
-    [`comp_popu()`](https://hneth.github.io/riskyr/reference/comp_popu.md))
+    [`comp_prob_freq()`](https://hneth.github.io/riskyr/reference/comp_prob_freq.md))
     now verify their `hi`, `mi`, `fa`, and `cr` inputs;  
   - Functions computing metrics from probabilities (e.g.,
-    [`comp_PPV()`](https://hneth.github.io/riskyr/reference/comp_PPV.md),
-    [`comp_NPV()`](https://hneth.github.io/riskyr/reference/comp_NPV.md),
-    [`comp_FDR()`](https://hneth.github.io/riskyr/reference/comp_FDR.md),
-    [`comp_FOR()`](https://hneth.github.io/riskyr/reference/comp_FOR.md),
-    [`comp_ppod()`](https://hneth.github.io/riskyr/reference/comp_ppod.md),
-    [`comp_acc()`](https://hneth.github.io/riskyr/reference/comp_acc.md),
-    [`comp_err()`](https://hneth.github.io/riskyr/reference/comp_err.md))
+    [`comp_acc()`](https://hneth.github.io/riskyr/reference/comp_acc.md))
     now verify their `prev`, `sens`, and `spec` inputs;  
   - Invalid or incomplete input sets now yield `NA` (with a warning)
     instead of silently computing invalid values.
@@ -50,7 +41,7 @@ Changes since last release:
 ### Details
 
 - Reduce redundancy:
-  - Consolidate repeated input-verification logic into internal helpers;
+  - Consolidate input-verification logic into internal helpers;
   - Use `@inheritParams` to remove duplicated documentation of shared
     probability (`prev`, `sens`, `spec`, `mirt`, `fart`) and frequency
     (`hi`, `mi`, `fa`, `cr`) parameters;  
@@ -60,7 +51,8 @@ Changes since last release:
 &nbsp;
 
 - Maintenance:
-  - Add a **testthat** test suite (for verifying core functionality);  
+  - Add a test suite for verifying core functionality (based on
+    **testthat**);  
   - Add doi
     [10.32614/CRAN.package.riskyr](https://doi.org/10.32614/CRAN.package.riskyr)
     to citation;  
@@ -102,7 +94,7 @@ Changes since last release:
 CRAN release: 2022-08-15
 
 **riskyr 0.4.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on August 15, 2022.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2022-08-15.
 
 Changes since last release:
 
@@ -183,7 +175,7 @@ Changes since last release:
 CRAN release: 2021-03-23
 
 **riskyr 0.3.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on March 23, 2021.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2021-03-23.
 
 Changes since last release:
 
@@ -192,8 +184,7 @@ Changes since last release:
 - Add
   [`plot_fnet()`](https://hneth.github.io/riskyr/reference/plot_fnet.md)
   for plotting *frequency nets* ([Binder et al.,
-  2020](https://www.frontiersin.org/articles/10.3389/fpsyg.2020.00750/full))
-  \[2020-12\].
+  2020](https://doi.org/10.3389/fpsyg.2020.00750)) \[2020-12\].
 
 ### Minor changes
 
@@ -294,7 +285,7 @@ Changes since last release:
 CRAN release: 2019-01-03
 
 **riskyr 0.2.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on January 03, 2019.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2019-01-03.
 
 Changes since last release:
 
@@ -496,7 +487,7 @@ Changes since last release:
 CRAN release: 2018-02-19
 
 **riskyr 0.1.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on February 19, 2018.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2018-02-19.
 
 ------------------------------------------------------------------------
 

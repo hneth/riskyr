@@ -382,9 +382,9 @@ mean of `PPV` (aka. *precision*) and `sens` (aka. *recall*):
 See [Wikipedia: F1 score](https://en.wikipedia.org/wiki/F1_score) for
 details.
 
-For many more additional scientific metrics that are defined on the
-basis of a 2x2 matrix, see Section
-[4. Integration](https://www.frontiersin.org/articles/10.3389/fpsyg.2020.567817/full#h5)
+For additional scientific metrics that are defined on the basis of a
+2x2 matrix, see Section
+[4. Integration](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.567817/full#s4)
 (e.g., Figure 6 and Table 3) of [Neth et
 al. (2021)](https://doi.org/10.3389/fpsyg.2020.567817).
 
