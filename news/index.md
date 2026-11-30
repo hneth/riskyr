@@ -94,7 +94,7 @@ Changes since last release:
 CRAN release: 2022-08-15
 
 **riskyr 0.4.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on August 15, 2022.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2022-08-15.
 
 Changes since last release:
 
@@ -175,7 +175,7 @@ Changes since last release:
 CRAN release: 2021-03-23
 
 **riskyr 0.3.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on March 23, 2021.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2021-03-23.
 
 Changes since last release:
 
@@ -286,7 +286,7 @@ Changes since last release:
 CRAN release: 2019-01-03
 
 **riskyr 0.2.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on January 03, 2019.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2019-01-03.
 
 Changes since last release:
 
@@ -488,7 +488,7 @@ Changes since last release:
 CRAN release: 2018-02-19
 
 **riskyr 0.1.0** was released [on
-CRAN](https://CRAN.R-project.org/package=riskyr) on February 19, 2018.
+CRAN](https://CRAN.R-project.org/package=riskyr) on 2018-02-19.
 
 ------------------------------------------------------------------------
 
