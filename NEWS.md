@@ -1,17 +1,53 @@
 
-# riskyr 0.6.0
+# riskyr 0.6.0.9001
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
 
-**riskyr 0.6.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. 
-This version adds some functionality, but mostly improves robustness and reduces redundancy. 
+This is the development version of **riskyr** available at <https://github.com/hneth/riskyr/>. 
 
-<!-- This is the development version of **riskyr** available at <https://github.com/hneth/riskyr/>. [2026-11-30] --> 
+<!-- **riskyr 0.6.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. --> 
+<!-- This version adds some functionality, but mostly improves robustness and reduces redundancy. --> 
 
 Changes since last release:  
 
+<!-- Major: --> 
+
+## Major changes
+
+- none yet 
+
 <!-- Minor: --> 
+
+## Minor changes
+
+- none yet 
+
+<!-- Micro/details: --> 
+
+## Details
+
+- Maintenance:  
+    - Update documentation and `README`.  
+
+
+<!-- Development version: --> 
+
+<!-- The current development version of **riskyr** is available at <https://github.com/hneth/riskyr/>. --> 
+
+
+<!-- Previous version: --> 
+
+---------- 
+
+# riskyr 0.6.0
+
+
+**riskyr 0.6.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. 
+This version adds some functionality, but mostly improves robustness and reduces redundancy. 
+
+Changes since last release:  
+
 
 ## Minor changes
 
@@ -41,11 +77,6 @@ Changes since last release:
     - Add doi [10.32614/CRAN.package.riskyr](https://doi.org/10.32614/CRAN.package.riskyr) to citation;  
     - Update documentation and `README`.   
     
-
-<!-- Development version: --> 
-
-The current development version of **riskyr** is available at <https://github.com/hneth/riskyr/>.
-
 
 <!-- Previous version: --> 
 
@@ -151,7 +182,7 @@ Changes since last release:
 
 ## Major changes
 
-- Add `plot_fnet()` for plotting _frequency nets_ ([Binder et al., 2020](https://www.frontiersin.org/articles/10.3389/fpsyg.2020.00750/full)) [2020-12]. 
+- Add `plot_fnet()` for plotting _frequency nets_ ([Binder et al., 2020](https://doi.org/10.3389/fpsyg.2020.00750)) [2020-12]. 
 
 
 ## Minor changes

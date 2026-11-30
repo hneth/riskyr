@@ -22,11 +22,11 @@ authors:
 
 
 development:
-  mode: release  # release | devel
+  mode: devel # devel | release
 
 template:
   bootstrap: 5
-  bootswatch: lumen  # lumen | spacelab
+  bootswatch: lumen # lumen | spacelab
 
 toc:
   depth: 3
@@ -70,17 +70,25 @@ reference:
 - title: Initialization
   desc: Creating riskyr scenarios and corresponding parameter collections.
   contents:
-  - matches("riskyr")
-  - matches("scenarios")
   - starts_with("init_")
   - num
   - popu
   - read_popu
-  - starts_with("pal")
   - starts_with("txt")
-- title: Visualization
-  desc: Functions for creating graphical representations of riskyr scenarios.
-  contents: starts_with("plot")
+  - matches("riskyr")
+  - matches("scenarios")
+- title: Frequencies
+  desc: Lists and objects representing frequencies (i.e., various subsets of a population).
+  contents:
+  - freq
+  - hi
+  - mi
+  - fa
+  - cr
+  - '`N`'
+  - '`cond_false`'
+  - '`cond_true`'
+  - starts_with("dec_")
 - title: Probabilities
   desc: Lists and objects representing probability information.
   contents:
@@ -98,18 +106,6 @@ reference:
   - acc
   - accu
   - err
-- title: Frequencies
-  desc: Lists and objects representing frequencies (i.e., various subsets of a population).
-  contents:
-  - freq
-  - '`N`'
-  - '`cond_false`'
-  - '`cond_true`'
-  - starts_with("dec_")
-  - hi
-  - mi
-  - fa
-  - cr
 - title: Computation and conversion
   desc: Computing parameters and translating between representational formats and
     data/descriptions.
@@ -117,6 +113,11 @@ reference:
   - starts_with("comp_")
   - starts_with("read_")
   - starts_with("write_")
+- title: Visualization
+  desc: Functions for creating graphical representations of riskyr scenarios.
+  contents:
+    - starts_with("plot")
+    - starts_with("pal")
 - title: Datasets
   desc: Data used in examples and illustrations.
   contents:
