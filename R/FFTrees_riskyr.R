@@ -205,7 +205,7 @@ FFTrees_riskyr <- function(x, data = "train", tree = 1){
 
 # library(magrittr)  # for pipe
 #
-# FFTrees_riskyr(FFT_t, data = "test") %>% plot(f_lbl = "namnum", area = "no")
+# FFTrees_riskyr(FFT_t, data = "test") |> plot(f_lbl = "namnum", area = "no")
 #
 # rs_train <- FFTrees_riskyr(FFT_t, data = "train")
 # rs_test  <- FFTrees_riskyr(FFT_t, data = "test")
