@@ -866,7 +866,7 @@ package:
 
 ------------------------------------------------------------------------
 
-\[`README.Rmd` updated on 2026-11-28 by [hn](https://neth.de).\]
+\[`README.Rmd` updated on 2026-11-30 by [hn](https://neth.de).\]
 
 <!-- eof -->
 
