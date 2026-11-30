@@ -184,8 +184,7 @@ Changes since last release:
 - Add
   [`plot_fnet()`](https://hneth.github.io/riskyr/reference/plot_fnet.md)
   for plotting *frequency nets* ([Binder et al.,
-  2020](https://www.frontiersin.org/articles/10.3389/fpsyg.2020.00750/full))
-  \[2020-12\].
+  2020](https://doi.org/10.3389/fpsyg.2020.00750)) \[2020-12\].
 
 ### Minor changes
 
