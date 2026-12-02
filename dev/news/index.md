@@ -21,11 +21,15 @@ Changes since last release:
 ### Details
 
 - Maintenance:
-  - Update documentation and `README`.
+  - Update documentation;
+  - Improve tests;
+  - Fix minor bugs.
 
 ------------------------------------------------------------------------
 
 ## riskyr 0.6.0
+
+CRAN release: 2026-11-30
 
 **riskyr 0.6.0** was released [on
 CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. This
@@ -537,4 +541,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-11-30.\]
+\[`NEWS.md` updated on 2026-12-02.\]

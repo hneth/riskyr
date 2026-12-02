@@ -260,17 +260,14 @@ Other visualization functions:
 ``` r
 plot_tree()  # frequency tree with current default options (by = "cd")
 #> Function 'plot_tree' is deprecated; using 'plot_prism' (with by = 'cd'/'dc'/'ac') instead.
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 # alternative perspectives:
 plot_tree(by = "dc")  # tree by decision
 #> Function 'plot_tree' is deprecated; using 'plot_prism' (with by = 'cd'/'dc'/'ac') instead.
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 plot_tree(by = "ac")  # tree by accuracy
 #> Function 'plot_tree' is deprecated; using 'plot_prism' (with by = 'cd'/'dc'/'ac') instead.
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 # See plot_prism for details and additional options.

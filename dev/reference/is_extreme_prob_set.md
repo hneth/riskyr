@@ -130,7 +130,6 @@ plot_tree(1, 1, NA, 1, NA, N = 100)        # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 is_extreme_prob_set(1, 0, NA, 1, NA)       # => TRUE + warning: N false negatives
@@ -146,7 +145,6 @@ plot_tree(1, 0, NA, 1, NA, N = 200)        # => illustrates this case
 #> Warning: PPV is NaN.
 #> Warning: FDR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 sens <- .50
@@ -163,7 +161,6 @@ plot_tree(0, sens, NA, 0, N = 300)         # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 # Variant:
 is_extreme_prob_set(0, sens, NA, NA, 1)    # => TRUE + warning: N false positives
@@ -179,7 +176,6 @@ plot_tree(0, sens, NA, NA, 1, N = 350)     # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 sens <- .50
@@ -196,7 +192,6 @@ plot_tree(0, sens, NA, NA, 1, N = 400)     # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 # Variant:
 is_extreme_prob_set(0, sens, NA, NA, 0)    # => TRUE + warning: N true negatives
@@ -212,7 +207,6 @@ plot_tree(0, sens, NA, NA, 0, N = 450)     # => illustrates this case
 #> Warning: PPV is NaN.
 #> Warning: FDR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 prev <- .50
@@ -229,7 +223,6 @@ plot_tree(prev, 0, NA, 1, NA, N = 500)     # => illustrates this case
 #> Warning: PPV is NaN.
 #> Warning: FDR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 # # Variant:
 is_extreme_prob_set(prev, 0, 0, NA, 0)     # => TRUE + warning: 0 hi and 0 fa (0 dec_pos cases)
@@ -245,7 +238,6 @@ plot_tree(prev, 0, NA, 1, NA, N = 550)     # => illustrates this case
 #> Warning: PPV is NaN.
 #> Warning: FDR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 
 prev <- .50
@@ -262,7 +254,6 @@ plot_tree(prev, 1, NA, 0, NA, N = 600)     # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 # # Variant:
 is_extreme_prob_set(prev, 1, NA, 0, NA)    # => TRUE + warning: 0 mi and 0 cr (0 dec_neg cases)
@@ -278,6 +269,5 @@ plot_tree(prev, 1, NA, 0, NA, N = 650)     # => illustrates this case
 #> Warning: NPV is NaN.
 #> Warning: FOR is NaN.
 #> Warning: Some derived prob values are peculiar. Check for extreme probabilities!
-#> Argument 'title_lbl' is deprecated. Please use 'main' instead.
 
 ```
