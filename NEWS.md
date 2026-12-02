@@ -11,11 +11,13 @@ This is the development version of **riskyr** available at <https://github.com/h
 
 Changes since last release:  
 
+
 <!-- Major: --> 
 
 ## Major changes
 
 - none yet 
+
 
 <!-- Minor: --> 
 
@@ -23,12 +25,15 @@ Changes since last release:
 
 - none yet 
 
+
 <!-- Micro/details: --> 
 
 ## Details
 
 - Maintenance:  
-    - Update documentation and `README`.  
+    - Update documentation; 
+    - Improve tests; 
+    - Fix minor bugs.
 
 
 <!-- Development version: --> 
@@ -411,6 +416,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-11-30.]
+[`NEWS.md` updated on 2026-12-02.]
 
 <!-- eof -->
