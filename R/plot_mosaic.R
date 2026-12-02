@@ -1,5 +1,5 @@
 ## plot_mosaic.R | riskyr
-## 2018 12 20
+## 2026 12 02
 ## Deprecated function: Using plot_area instead.
 ## -----------------------------------------------
 
@@ -71,7 +71,7 @@ plot_mosaic <- function(prev = num$prev,             # probabilities
             N = N, by = by,
             main = title_lbl,
             col_pal = pal_mod # ,
-            # ...  # additional paramters
+            # ...  # additional parameters
   )
 
 } # plot_mosaic(...) end.
