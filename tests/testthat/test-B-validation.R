@@ -1,9 +1,13 @@
 # Tests (B): Input validation added to computing functions
-#
-# These lock in the validation behavior: invalid or incomplete input sets now
-# yield NA (with a warning) rather than silently computing invalid values.
+# 2026 12 02
+# --------------------------------------------------------
 
-# -- Probability metric functions -------------------------------------------
+# Goal: These lock in the validation behavior:
+# Invalid or incomplete input sets yield NA (with a warning)
+# rather than silently computing invalid values.
+
+
+# -- Probability metric functions ----------
 
 test_that("metric functions reject invalid probability inputs with NA + warning", {
 
@@ -31,7 +35,7 @@ test_that("metric functions compute normally for valid inputs", {
 })
 
 
-# -- is_valid_freq_set() ----------------------------------------------------
+# -- is_valid_freq_set() ----------
 
 test_that("is_valid_freq_set() verifies a set of 4 frequencies", {
 
@@ -54,7 +58,7 @@ test_that("is_valid_freq_set() verifies a set of 4 frequencies", {
 
 })
 
-# -- Frequency-based functions ----------------------------------------------
+# -- Frequency-based functions ----------
 
 test_that("frequency functions validate their inputs", {
 
@@ -79,6 +83,7 @@ test_that("frequency functions compute normally for valid inputs", {
 
 })
 
+
 test_that("comp_accu_freq() validates its frequency inputs", {
 
   # Valid: returns accuracy metrics; acc = (hi + cr) / N:
@@ -93,6 +98,7 @@ test_that("comp_accu_freq() validates its frequency inputs", {
   expect_true(is.na(a_neg$acc))
 
 })
+
 
 test_that("comp_freq_freq() validates its frequency inputs", {
 
@@ -109,4 +115,5 @@ test_that("comp_freq_freq() validates its frequency inputs", {
 
 })
 
+# ----------
 # eof.

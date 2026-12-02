@@ -1,7 +1,11 @@
 # Tests (F): Plot smoke tests
-#
-# A plot's visual correctness can't easily be asserted, but we can verify that
-# each plot type RUNS without error. (Output is discarded to a null PDF device.)
+# 2026 12 02
+# ---------------------------
+
+# Goal: A plot's visual correctness can't easily be asserted,
+# but we can verify that each plot type RUNS without error.
+# (Output is discarded to a null PDF device.)
+
 
 test_that("all main plot types run without error", {
 
@@ -12,12 +16,13 @@ test_that("all main plot types run without error", {
   for (ty in c("prism", "tree", "tab", "area", "bar", "icons", "curve", "plane")) {
 
     expect_no_error(plot(s, type = ty))
+
   }
 
 })
 
 
-test_that("default plot() and type aliases run without error", {
+test_that("the default plot() and type aliases run without error", {
 
   s <- riskyr(prev = .10, sens = .80, spec = .90, N = 1000)
 
@@ -42,6 +47,7 @@ test_that("every exported plot_*() function runs with default arguments", {
   for (fn in plot_fns) {
 
     expect_no_error(do.call(fn, list()))
+
   }
 
 })
@@ -51,8 +57,9 @@ test_that("deprecated plot functions still run (plot_mosaic, plot_tree)", {
 
   pdf(NULL); on.exit(dev.off())
 
-  expect_no_error(plot_mosaic())  # deprecated -> delegates to plot_area()
-  expect_no_error(plot_tree())    # deprecated -> delegates to plot_prism()
+  expect_no_error(expect_message(plot_mosaic(), "is deprecated"))  # deprecated -> delegates to plot_area()
+
+  expect_no_error(expect_message(plot_tree(), "is deprecated"))    # deprecated -> delegates to plot_prism()
 
 })
 
@@ -99,4 +106,5 @@ test_that("key plot arguments run without error", {
 })
 
 
+# ----------
 # eof.

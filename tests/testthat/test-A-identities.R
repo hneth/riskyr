@@ -1,12 +1,15 @@
 # Tests (A): Mathematical identities / invariants
-#
-# These verify relationships that must ALWAYS hold between riskyr's computations,
+# 2026 12 02
+# -----------------------------------------------
+
+# Goal: These verify relationships that must ALWAYS hold between riskyr's computations,
 # across a grid of inputs. They catch whole classes of regressions cheaply,
 # without having to hand-compute expected values.
-#
+
 # A grid of strictly interior probabilities (0 < p < 1) is used so that all
 # denominators are positive (no 0/0 = NaN); extreme cases (0 and 1) are a
 # separate concern (category D) and are not covered here.
+
 
 interior_grid <- expand.grid(
 
@@ -15,6 +18,7 @@ interior_grid <- expand.grid(
   spec = c(.10, .50, .90, .99)
 
 )
+
 
 test_that("predictive-value complements sum to 1 (PPV + FDR, NPV + FOR)", {
 
@@ -105,4 +109,6 @@ test_that("the 4 essential frequencies sum to N", {
 
 })
 
+
+# ----------
 # eof.

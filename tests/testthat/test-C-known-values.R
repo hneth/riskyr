@@ -1,12 +1,14 @@
 # Tests (C): Known-value anchors
-#
-# These pin EXACT numeric outputs for a few well-defined inputs, so that any
-# numeric drift anywhere in the computation chain fails loudly. Expected values
-# are given as hand-derivable expressions (not magic constants) wherever possible.
+# 2026 12 02
+# ------------------------------
 
-test_that("clean example (prev = .1, sens = .8, spec = .9) gives exact metrics", {
+# Goal: These pin EXACT numeric outputs for a few well-defined inputs, so that any
+# numeric drift anywhere in the computation chain would fail.
+# Expected values are given as hand-derivable expressions (not magic constants) wherever possible.
 
-  p <- .1; se <- .8; sp <- .9
+test_that("clean example (prev = .10, sens = .80, spec = .90) gives exact metrics", {
+
+  p <- .10; se <- .80; sp <- .90
 
   # Underlying (exact) joint probabilities:
   #   hi = prev*sens            = .08
@@ -28,21 +30,22 @@ test_that("clean example (prev = .1, sens = .8, spec = .9) gives exact metrics",
 })
 
 
-test_that("classic mammography problem reproduces the textbook PPV (~7.8%)", {
+test_that("The classic mammography problem reproduces the textbook PPV (~7.8%)", {
 
-  # Gigerenzer's mammography example: prevalence 1%, sensitivity 80%,
-  # specificity 90.4% (false-alarm rate 9.6%). The famously counter-intuitive
-  # result is a positive predictive value of only ~7.8%.
+  # Gigerenzer et al.'s mammography example:
+  # prevalence 1%, sensitivity 80%, specificity 90.4% (false-alarm rate 9.6%).
+  # The notorious result is a PPV of only ~7.8%.
   #   hi = .01*.80         = .008
   #   fa = .99*(1-.904)    = .09504  ->  hi + fa = .10304
 
   expect_equal(comp_PPV(.01, .80, .904), .008 / .10304)
+
   expect_equal(round(comp_PPV(.01, .80, .904), 3), .078)
 
 })
 
 
-test_that("built-in scenario 'n1' (bowel cancer screening) has stable parameters and metrics", {
+test_that("The built-in scenario 'n1' (bowel cancer screening) has stable parameters and metrics", {
 
   s1 <- scenarios$n1
 
@@ -59,7 +62,7 @@ test_that("built-in scenario 'n1' (bowel cancer screening) has stable parameters
 })
 
 
-test_that("accuracy metrics (comp_accu / comp_accu_prob) have known values", {
+test_that("The accuracy metrics (comp_accu / comp_accu_prob) have known values", {
 
   # From 4 frequencies (hi = 10, mi = 5, fa = 3, cr = 20; N = 38), balanced w = .50:
   a <- comp_accu(hi = 10, mi = 5, fa = 3, cr = 20)
@@ -110,4 +113,5 @@ test_that("comp_min_N() returns the minimum (power-of-10) N for a given min_freq
 })
 
 
+# ----------
 # eof.

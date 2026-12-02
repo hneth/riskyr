@@ -1,5 +1,7 @@
 # Tests (E): Object integrity
-#
+# 2026 12 02
+# ---------------------------
+
 # Verify that riskyr() builds a well-formed object and that its S3 methods
 # (summary, print) run without error.
 
@@ -29,6 +31,7 @@ test_that("summary() and print() run without error on a riskyr object", {
 
 })
 
+
 test_that("all built-in scenarios are valid riskyr objects", {
 
   expect_type(scenarios, "list")
@@ -39,4 +42,6 @@ test_that("all built-in scenarios are valid riskyr objects", {
 
 })
 
+
+# ----------
 # eof.

@@ -1,11 +1,14 @@
 # Tests (D): Extreme cases
-#
-# Boundary probabilities (0 and 1) are VALID probabilities, so they pass input
-# validation and are computed. Some combinations make a denominator zero and
-# yield NaN (with a warning) -- this pins that intended behavior so it can't
-# regress silently.
+# 2026 12 02
+# ------------------------
 
-# -- Finite boundary values (hand-verifiable, exact) ------------------------
+# Goal: Boundary probabilities (0 and 1) are VALID probabilities,
+# so they pass input validation and are computed.
+# Some combinations make a denominator zero and yield NaN (with a warning)
+# -- this pins that intended behavior so it can't silently regress.
+
+
+# -- Finite boundary values (hand-verifiable, exact) ----------
 
 test_that("PPV at boundaries gives exact finite values", {
 
@@ -36,7 +39,7 @@ test_that("accuracy stays finite across boundaries", {
 
 })
 
-# -- NaN-producing cases (denominator == 0) --------------------------------
+# -- NaN-producing cases (denominator == 0) ----------
 
 test_that("PPV is NaN (with warning) when hi + fa == 0", {
 
@@ -77,4 +80,6 @@ test_that("boundary probabilities (0 and 1) pass input validation", {
 
 })
 
+
+# ----------
 # eof.
