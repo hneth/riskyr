@@ -1,5 +1,5 @@
 ## plot_tree.R | riskyr
-## 2018 12 20
+## 2026 12 02
 ## Deprecated function: Using plot_prism instead.
 ## -----------------------------------------------
 
@@ -154,8 +154,9 @@ plot_tree <- function(prev = num$prev,             # probabilities
 
   plot_prism(prev = prev, sens = sens, spec = spec, mirt = mirt, fart = fart,
              N = N, round = round, by = by, area = area, p_lbl = p_lbl,
-             title_lbl = title_lbl, cex_lbl = cex_lbl, col_pal = pal_mod #,
-             # ...  # additional paramters
+             main = title_lbl,
+             cex_lbl = cex_lbl, col_pal = pal_mod #,
+             # ...  # additional parameters
   )
 
 } # plot_tree().
