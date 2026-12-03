@@ -1,5 +1,5 @@
-# Tests (F): Plot smoke tests
-# 2026 12 02
+# Tests (^): Plot smoke tests
+# 2026 12 03
 # ---------------------------
 
 # Goal: A plot's visual correctness can't easily be asserted,
