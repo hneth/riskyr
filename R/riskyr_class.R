@@ -1,5 +1,5 @@
 ## riskyr_class.R | riskyr
-## 2022 08 09
+## 2026 12 03
 ## Define riskyr class and corresponding methods
 ## -----------------------------------------------
 
@@ -117,6 +117,22 @@
 #' @param fa The number of false alarms \code{\link{fa}} (or false positives).
 #' @param cr The number of correct rejections \code{\link{cr}} (or true negatives).
 #'
+#' A 2x2 matrix or table:
+#'
+#' @param mx A 2x2 matrix or table (as an alternative to the 4 essential
+#' frequencies) from which to create a scenario.
+#' The expected layout uses \emph{columns as condition} (with the
+#' \code{TRUE} condition on the \emph{left} and the \code{FALSE} condition
+#' on the \emph{right}) and \emph{rows as decision} (with the positive
+#' decision on \emph{top} and the negative decision on the \emph{bottom}),
+#' so that \code{hi = mx[1, 1]}, \code{fa = mx[1, 2]},
+#' \code{mi = mx[2, 1]}, and \code{cr = mx[2, 2]}.
+#' When \code{mx} provides dimension names and row/column labels, these are
+#' used as dimension and category labels (unless a corresponding label
+#' argument is also provided, which then takes precedence).
+#' Use \code{\link{flip_matrix}} to rearrange a differently sorted matrix.
+#' Default: \code{mx = NA}.
+#'
 #' Details and source information:
 #'
 #' @param scen_lng Language of the current scenario (as character code).
@@ -176,14 +192,25 @@
 #' summary(scen_reoffend)
 #' plot(scen_reoffend)
 #'
-#' # 2 ways of defining the same scenario:
-#' s1 <- riskyr(prev = .5, sens = .5, spec = .5, N = 100)  # s1: define by 3 prob & N
-#' s2 <- riskyr(hi = 25, mi = 25, fa = 25, cr = 25)        # s2: same scenario by 4 freq
-#' all.equal(s1, s2)  # should be TRUE
+#' # 3 alternative ways of defining the same scenario:
+#' s1 <- riskyr(prev = .50, sens = .80, spec = .60, N = 100)              # 3 prob & N
+#' s2 <- riskyr(hi = 40, mi = 10, fa = 20, cr = 30)                       # 4 freq
+#' s3 <- riskyr(mx = matrix(c(40, 10, 20, 30), nrow = 2, byrow = FALSE))  # 2x2 matrix (column-wise)
+#' all.equal(s1, s2)  # verify as TRUE
+#' all.equal(s1, s3)  # verify as TRUE
+#'
+#' # Defining a scenario from a 2x2 matrix or table: -----
+#' # (columns = condition: TRUE left, FALSE right; rows = decision: pos top, neg bottom)
+#' mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
+#' s_titanic <- riskyr(scen_lbl = "Titanic", mx = mx)    # dim/category labels taken from mx
+#' summary(s_titanic)
+#'
+#' # A plain 2x2 matrix (no labels -> defaults are kept):
+#' riskyr(mx = matrix(c(90, 100, 10, 800), nrow = 2, byrow = TRUE))  # row-wise
 #'
 #' # Rounding and sampling:
-#' s3 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s3: w/o rounding
-#' s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s4: with sampling
+#' s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s4: w/o rounding
+#' s5 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s5: with sampling
 #'
 #' # Note:
 #' riskyr(prev = .5, sens = .5, spec = .5, hi = 25, mi = 25, fa = 25, cr = 25)  # works (consistent)
@@ -233,6 +260,8 @@ riskyr <- function(#
   N = NA,  # WAS: freq$N,
   hi = NA, mi = NA,
   fa = NA, cr = NA,
+  # (5b) A 2x2 matrix or table (alternative to the 4 essential frequencies):
+  mx = NA,
   # (6) Scenario details:
   scen_lng = txt$scen_lng,
   scen_txt = txt$scen_txt,
@@ -247,6 +276,67 @@ riskyr <- function(#
   freqs <- NA
   probs <- NA
   prob_quintet <- NA
+
+  ## Case_0: Using a 2x2 matrix or table: ------
+  ## Convention: columns = condition (TRUE on left, FALSE on right);
+  ##             rows    = decision  (positive on top, negative on bottom).
+
+  if (!(length(mx) == 1 && is.na(mx))) {  # mx is provided (not the NA default):
+
+    # Remember any dimension names of the ORIGINAL input (a plain matrix may have none):
+    mx_dn  <- dimnames(mx)
+    mx_dnn <- names(mx_dn)
+
+    # (a) Coerce a data frame or plain matrix to a table (for validation):
+    if (is.data.frame(mx)) { mx <- as.matrix(mx) }
+    if (is.matrix(mx) && !is.table(mx)) { mx <- as.table(mx) }
+
+    # (b) Validate as a 2x2 numeric contingency table:
+    if (!is_matrix(mx)) {
+      stop("riskyr: 'mx' must be a valid 2x2 (numeric) matrix or table.")
+    }
+
+    # (c) If frequencies or probabilities were ALSO provided, 'mx' takes precedence:
+    if (!all(is.na(c(hi, mi, fa, cr, prev, sens, spec, fart)))) {
+      warning("riskyr: Using 'mx'; ignoring the frequency/probability inputs also provided.")
+    }
+    prev <- NA; sens <- NA; spec <- NA; fart <- NA  # clear, so only 'mx' is used (via frequencies)
+
+    # (d) Extract the 4 essential frequencies (by the convention above):
+    hi <- mx[1, 1]  # decision positive & condition TRUE  (top-left)
+    fa <- mx[1, 2]  # decision positive & condition FALSE (top-right)
+    mi <- mx[2, 1]  # decision negative & condition TRUE  (bottom-left)
+    cr <- mx[2, 2]  # decision negative & condition FALSE (bottom-right)
+
+    # (e) Use the matrix labels (when present), unless a label was explicitly provided:
+    #     Explicit label arguments override matrix labels (with a message).
+
+    # (e1) Dimension labels: columns -> condition, rows -> decision:
+    if (!is.null(mx_dnn)) {
+      if (!is.na(mx_dnn[2]) && nzchar(mx_dnn[2])) {
+        if (!missing(cond_lbl)) { message("riskyr: Using the provided 'cond_lbl'; ignoring the matrix's column-dimension name.") }
+        else { cond_lbl <- mx_dnn[2] }
+      }
+      if (!is.na(mx_dnn[1]) && nzchar(mx_dnn[1])) {
+        if (!missing(dec_lbl)) { message("riskyr: Using the provided 'dec_lbl'; ignoring the matrix's row-dimension name.") }
+        else { dec_lbl <- mx_dnn[1] }
+      }
+    }
+
+    # (e2) Category labels: column names -> condition levels, row names -> decision levels:
+    if (!is.null(mx_dn)) {
+      if (!is.null(mx_dn[[2]])) {  # column names -> condition (TRUE, FALSE):
+        if (!missing(cond_true_lbl))  { message("riskyr: Using the provided 'cond_true_lbl'; ignoring the matrix label.") }  else { cond_true_lbl  <- mx_dn[[2]][1] }
+        if (!missing(cond_false_lbl)) { message("riskyr: Using the provided 'cond_false_lbl'; ignoring the matrix label.") } else { cond_false_lbl <- mx_dn[[2]][2] }
+      }
+      if (!is.null(mx_dn[[1]])) {  # row names -> decision (positive, negative):
+        if (!missing(dec_pos_lbl)) { message("riskyr: Using the provided 'dec_pos_lbl'; ignoring the matrix label.") } else { dec_pos_lbl <- mx_dn[[1]][1] }
+        if (!missing(dec_neg_lbl)) { message("riskyr: Using the provided 'dec_neg_lbl'; ignoring the matrix label.") } else { dec_neg_lbl <- mx_dn[[1]][2] }
+      }
+    }
+
+  } # Case_0 (mx).
+
 
   ## Case_1: Using 4 frequencies: -------
 
