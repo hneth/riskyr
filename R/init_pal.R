@@ -191,8 +191,8 @@ acc_colors <- setNames(c(dec_cor_col, dec_err_col),
 
 ## (e) by condition x decision: Define 4 colors for SDT cases:
 
-hi_col <- my_green        # "olivedrab4", "palegreen4", col_green_2, "chartreuse4"
-mi_col <- my_red          # "tomato3", "orangered3", "firebrick3", col_red_2
+hi_col <-  my_green       # "olivedrab4", "palegreen4", col_green_2, "chartreuse4"
+mi_col <-  my_red         # "tomato3", "orangered3", "firebrick3", col_red_2
 fa_col <- "lightsalmon2"  # lightcoral", "tomato1", "orangered1", "firebrick1", col_red_1
 cr_col <- "olivedrab3"    # "springgreen2", "palegreen3", col_green_1
 
@@ -857,12 +857,12 @@ pal_out <- init_pal(N_col = grey(.90, .99),  # "wheat3", nearly white
                     cond_false_col = grey(.75, .99), # col_sand_mid, # "wheat4"
                     dec_pos_col =    grey(.85, .99), # col_orange_1, # my_orange, # col_red_1, # col_grey_1,
                     dec_neg_col =    grey(.65, .99), # col_grey_2,
-                    dec_cor_col = my_green,
-                    dec_err_col = my_blue,
+                    dec_cor_col = my_green,          # dec_cor_col,
+                    dec_err_col = my_red,            # dec_err_col, my_blue,
                     hi_col = col_green_1,
                     mi_col = col_blue_1,
-                    fa_col = col_green_2, # col_blue_3,
-                    cr_col = col_blue_3,  # col_green_2,
+                    fa_col = col_green_2,  # col_blue_3,
+                    cr_col = col_blue_3,   # col_green_2,
                     PPV_col = col_orange_2,
                     NPV_col = col_blue_3,
                     txt_col = grey(0, .99),  # black
