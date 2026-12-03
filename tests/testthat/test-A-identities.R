@@ -103,6 +103,7 @@ test_that("the 4 essential frequencies sum to N", {
 
     fr <- comp_freq(prev = grid$prev[i], sens = grid$sens[i], spec = grid$spec[i],
                     round = FALSE)
+
     expect_equal(fr$hi + fr$mi + fr$fa + fr$cr, fr$N)
 
   }
