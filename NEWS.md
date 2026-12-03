@@ -1,5 +1,5 @@
 
-# riskyr 0.6.0.9001
+# riskyr 0.6.0.9002
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
@@ -16,14 +16,16 @@ Changes since last release:
 
 ## Major changes
 
-- none yet 
+- Allow `riskyr()` to create a scenario from a 2x2 matrix or table (via a new `mx` argument): 
+    - its _columns_ are interpreted as the _condition_ (`TRUE` on the left) and its _rows_ as the _decision_ or _outcome_ (positive on top);  
+    - its dimension names and row/column labels are used as the dimension and category labels (unless overridden by explicit label arguments). 
 
 
 <!-- Minor: --> 
 
 ## Minor changes
 
-- none yet 
+- Add `flip_matrix()` to rearrange a 2x2 matrix (transpose and/or swap rows/columns), e.g., to bring a differently sorted matrix into the layout expected by `riskyr()`. 
 
 
 <!-- Micro/details: --> 
@@ -416,6 +418,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-02.]
+[`NEWS.md` updated on 2026-12-03.]
 
 <!-- eof -->
