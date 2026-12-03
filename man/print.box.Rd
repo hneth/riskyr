@@ -18,6 +18,7 @@
 Other utility functions:
 \code{\link[=as_pb]{as_pb()}},
 \code{\link[=as_pc]{as_pc()}},
+\code{\link[=flip_matrix]{flip_matrix()}},
 \code{\link[=plot.box]{plot.box()}}
 }
 \concept{utility functions}

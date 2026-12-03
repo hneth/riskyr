@@ -32,6 +32,7 @@ specified in the "riskyr" object.
 Other utility functions:
 \code{\link[=as_pb]{as_pb()}},
 \code{\link[=as_pc]{as_pc()}},
+\code{\link[=flip_matrix]{flip_matrix()}},
 \code{\link[=print.box]{print.box()}}
 }
 \concept{utility functions}

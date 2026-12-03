@@ -35,6 +35,7 @@ riskyr(
   mi = NA,
   fa = NA,
   cr = NA,
+  mx = NA,
   scen_lng = txt$scen_lng,
   scen_txt = txt$scen_txt,
   scen_src = txt$scen_src,
@@ -118,6 +119,22 @@ A suitable value of \code{\link{N}} is computed, if not provided.}
 \item{fa}{The number of false alarms \code{\link{fa}} (or false positives).}
 
 \item{cr}{The number of correct rejections \code{\link{cr}} (or true negatives).
+
+A 2x2 matrix or table:}
+
+\item{mx}{A 2x2 matrix or table (as an alternative to the 4 essential
+frequencies) from which to create a scenario.
+The expected layout uses \emph{columns as condition} (with the
+\code{TRUE} condition on the \emph{left} and the \code{FALSE} condition
+on the \emph{right}) and \emph{rows as decision} (with the positive
+decision on \emph{top} and the negative decision on the \emph{bottom}),
+so that \code{hi = mx[1, 1]}, \code{fa = mx[1, 2]},
+\code{mi = mx[2, 1]}, and \code{cr = mx[2, 2]}.
+When \code{mx} provides dimension names and row/column labels, these are
+used as dimension and category labels (unless a corresponding label
+argument is also provided, which then takes precedence).
+Use \code{\link{flip_matrix}} to rearrange a differently sorted matrix.
+Default: \code{mx = NA}.
 
 Details and source information:}
 
@@ -212,14 +229,25 @@ plot(hustosis)
 summary(scen_reoffend)
 plot(scen_reoffend)
 
-# 2 ways of defining the same scenario:
-s1 <- riskyr(prev = .5, sens = .5, spec = .5, N = 100)  # s1: define by 3 prob & N
-s2 <- riskyr(hi = 25, mi = 25, fa = 25, cr = 25)        # s2: same scenario by 4 freq
-all.equal(s1, s2)  # should be TRUE
+# 3 alternative ways of defining the same scenario:
+s1 <- riskyr(prev = .50, sens = .80, spec = .60, N = 100)              # 3 prob & N
+s2 <- riskyr(hi = 40, mi = 10, fa = 20, cr = 30)                       # 4 freq
+s3 <- riskyr(mx = matrix(c(40, 10, 20, 30), nrow = 2, byrow = FALSE))  # 2x2 matrix (column-wise)
+all.equal(s1, s2)  # verify as TRUE
+all.equal(s1, s3)  # verify as TRUE
+
+# Defining a scenario from a 2x2 matrix or table: -----
+# (columns = condition: TRUE left, FALSE right; rows = decision: pos top, neg bottom)
+mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
+s_titanic <- riskyr(scen_lbl = "Titanic", mx = mx)    # dim/category labels taken from mx
+summary(s_titanic)
+
+# A plain 2x2 matrix (no labels -> defaults are kept):
+riskyr(mx = matrix(c(90, 100, 10, 800), nrow = 2, byrow = TRUE))  # row-wise
 
 # Rounding and sampling:
-s3 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s3: w/o rounding
-s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s4: with sampling
+s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s4: w/o rounding
+s5 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s5: with sampling
 
 # Note:
 riskyr(prev = .5, sens = .5, spec = .5, hi = 25, mi = 25, fa = 25, cr = 25)  # works (consistent)

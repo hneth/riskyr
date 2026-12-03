@@ -43,6 +43,7 @@ as_pb(as_pc(2/3))   # => 0.6667 (rounded to 4 decimals)
 
 Other utility functions:
 \code{\link[=as_pc]{as_pc()}},
+\code{\link[=flip_matrix]{flip_matrix()}},
 \code{\link[=plot.box]{plot.box()}},
 \code{\link[=print.box]{print.box()}}
 

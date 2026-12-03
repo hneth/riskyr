@@ -45,6 +45,7 @@ as_pc(as_pb(12.3))        # 12.3
 
 Other utility functions:
 \code{\link[=as_pb]{as_pb()}},
+\code{\link[=flip_matrix]{flip_matrix()}},
 \code{\link[=plot.box]{plot.box()}},
 \code{\link[=print.box]{print.box()}}
 
