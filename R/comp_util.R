@@ -1,5 +1,5 @@
 ## comp_util.R | riskyr
-## 2026 11 26
+## 2026 12 03
 ## Generic utility functions:
 ## -----------------------------------------------
 
@@ -1447,6 +1447,15 @@ is_matrix <- function(mx){
 # is_matrix(as.table(matrix(1:4, nrow = 4, ncol = 1)))
 # is_matrix(as.table(matrix(1:4 + .1, nrow = 2, ncol = 2))) # non-frequency counts/not contingency table
 # is_matrix(as.table(matrix(0:3, nrow = 2, ncol = 2)))
+
+# # Create a 2x2 table/2x2 matrix:
+# (mx <- base::margin.table(Titanic, c(4, 2)))
+# is_matrix(mx)
+#
+# (df <- i2ds::expand_freq_table(mx))  # as df (i2ds pkg)
+# is_matrix(table(df))                 # as 2x2 table
+#
+# all.equal(mx, table(df))
 
 
 
