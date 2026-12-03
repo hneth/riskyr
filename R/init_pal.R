@@ -1,5 +1,5 @@
 ## init_pal.R | riskyr
-## 2021 12 10
+## 2026 12 03
 ## Define custom color palettes (pal):
 ## -----------------------------------------------
 ## pal contains defaults for user inputs.
@@ -396,6 +396,7 @@ init_pal <- function(N_col = pal_def["N"],          # population N
 # pal <- init_pal(N_col = "steelblue4")  # => change a color (stored in pal)
 # pal <- init_pal(brd_col = NA)          # => remove a color
 
+
 ## (C) Initialize vector pal with current color information: ----------
 
 ## pal: Documentation ------
@@ -488,7 +489,7 @@ pal <- init_pal()  ## apply
 # pal[2] == pal["true"]
 
 
-## pal_org: A copy of original color palette: --------
+## pal_org: A copy of the original color palette: --------
 
 #' Original color palette.
 #'
@@ -547,7 +548,11 @@ pal_org <- pal  # copy pal
 #'
 #' @seealso
 #' \code{\link{pal}} contains current color information;
-#' \code{\link{init_pal}} initializes color information.
+#' \code{\link{init_pal}} initializes color information;
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bwp}} for a strict b/w color palette (for printing).
 #'
 #' @export
 
@@ -573,7 +578,7 @@ pal_bw <- init_pal(N_col = grey(.95, .99),     # nearly white
 # pal_bw["hi"]
 
 
-## pal_bwp:  A strict black-and-white (b/w) color palette for printing purposes: --------
+## pal_bwp: A strict black-and-white (b/w) color palette for printing purposes: --------
 
 #' Alternative color palette for black-and-white graphs (for printing purposes).
 #'
@@ -614,7 +619,11 @@ pal_bw <- init_pal(N_col = grey(.95, .99),     # nearly white
 #'
 #' @seealso
 #' \code{\link{pal}} contains current color information;
-#' \code{\link{init_pal}} initializes color information.
+#' \code{\link{init_pal}} initializes color information;
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bw}} for a more reduced black-and-white color palette.
 #'
 #' @export
 
@@ -663,7 +672,11 @@ pal_bwp <- init_pal(N_col = my_white,           # grey(.95, .99), # nearly white
 #'
 #' @seealso
 #' \code{\link{pal}} contains current color information;
-#' \code{\link{init_pal}} initializes color information.
+#' \code{\link{init_pal}} initializes color information;
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bw}} for a more reduced black-and-white color palette.
 #'
 #' @export
 
@@ -772,6 +785,7 @@ pal_mod <- init_pal(N_col = grey(.90, .99),     # "wheat3", nearly white
 #' \code{\link{pal}} contains current color information;
 #' \code{\link{init_pal}} initializes color information;
 #' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
 #' \code{\link{pal_mod}} for a richer modern color palette;
 #' \code{\link{pal_bw}} for a more reduced black-and-white color palette.
 #'
@@ -802,6 +816,67 @@ pal_mbw <- init_pal(N_col = grey(.90, .99),  # "wheat3", nearly white
 # pal <- pal_mbw
 
 
+## pal_out: An outcome-oriented color palette (based on pal_mbw): --------
+
+#' Outcome-oriented color palette (in green/blue/bw).
+#'
+#' \code{pal_out} is initialized to a vector of named colors
+#' to define a reduced outcome-based scenario color scheme (in green/blue/bw).
+#'
+#' \code{pal_out} is based on \code{\link{pal_mbw}}, but
+#' swaps the colors for the \code{fa} and \code{cr} cells
+#' for scenarios in which the top matrix row depict positive outcomes
+#' (i.e., the diagonal no longer represents accuracy).
+#'
+#' Applied examples include Titanic survival or clinical trials
+#' (e.g., effectiveness of vaccinations).
+#'
+#' Assign \code{pal <- pal_out} to use as default color scheme
+#' throughout the \bold{riskyr} package.
+#'
+#' @examples
+#' pal_out        # shows all color names and current values
+#' pal_out["fa"]  # shows the current color for the top right cell
+#' pal_out["cr"] <- "firebrick" # defines a new color for the lower right cell
+#'
+#' @family color palettes
+#' @family lists containing current scenario information
+#'
+#' @seealso
+#' \code{\link{pal}} contains current color information;
+#' \code{\link{init_pal}} initializes color information;
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bw}} for a more reduced black-and-white color palette.
+#'
+#' @export
+
+pal_out <- init_pal(N_col = grey(.90, .99),  # "wheat3", nearly white
+                    cond_true_col =  grey(.80, .99), # my_yellow, # col_sand_mid, # # "wheat3", #
+                    cond_false_col = grey(.75, .99), # col_sand_mid, # "wheat4"
+                    dec_pos_col =    grey(.85, .99), # col_orange_1, # my_orange, # col_red_1, # col_grey_1,
+                    dec_neg_col =    grey(.65, .99), # col_grey_2,
+                    dec_cor_col = my_green,
+                    dec_err_col = my_blue,
+                    hi_col = col_green_1,
+                    mi_col = col_blue_1,
+                    fa_col = col_green_2, # col_blue_3,
+                    cr_col = col_blue_3,  # col_green_2,
+                    PPV_col = col_orange_2,
+                    NPV_col = col_blue_3,
+                    txt_col = grey(0, .99),  # black
+                    brd_col = col_sand_dark
+)
+
+## Check:
+# pal_out
+# pal_out["cond_true"]  # => "#CCCCCCFC"
+
+## Use pal_mbw color scheme (as default):
+# pal <- pal_out
+
+
 ## pal_kn:  A uni.kn palette: --------
 
 #' Alternative color palette for kn.
@@ -823,9 +898,13 @@ pal_mbw <- init_pal(N_col = grey(.90, .99),  # "wheat3", nearly white
 #' @family lists containing current scenario information
 #'
 #' @seealso
-#' \code{\link{pal_unikn}} contains more \bold{unikn} colors;
+#' \code{\link{init_pal}} initializes color information;
 #' \code{\link{pal}} contains current color information;
-#' \code{\link{init_pal}} initializes color information.
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bw}} for a more reduced black-and-white color palette;
+#' \code{\link{pal_unikn}} contains more \bold{unikn} colors.
 #'
 #' @export
 
@@ -947,7 +1026,11 @@ vir_12 <- c("#440154FF", "#482173FF", "#433E85FF", "#38598CFF",
 #'
 #' @seealso
 #' \code{\link{pal}} contains current color information;
-#' \code{\link{init_pal}} initializes color information.
+#' \code{\link{init_pal}} initializes color information;
+#' \code{\link{pal_org}} for original color palette;
+#' \code{\link{pal_out}} for an outcome-based scenario color palette;
+#' \code{\link{pal_mod}} for a richer modern color palette;
+#' \code{\link{pal_bw}} for a more reduced black-and-white color palette.
 #'
 #' @export
 
@@ -1078,6 +1161,7 @@ pal_crisk <- pal_crisk_select
 #    1. bg_col <- "white"           # in all color palettes
 #    2. par(bg = col_pal[["bg"]])   # in all plot functions
 
+
 ## (+) ToDo: ----------
 
 ## - Lack of most probability colors:
@@ -1087,9 +1171,10 @@ pal_crisk <- pal_crisk_select
 
 ## - Lack of ability to invert boxes (e.g., text bright, fill color dark).
 
-## ToDos:
+## More ToDos:
 
 ## - Add more 2x2-dimensional (+/-, T/F) color palettes.
 ## - Add dark (inverted) color palette (bright text on dark boxes).
+
 
 ## eof. ------------------------------------------
