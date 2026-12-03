@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riskyr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.6.0.9001" id="riskyr-0609001">riskyr 0.6.0.9001<a class="anchor" aria-label="anchor" href="#riskyr-0609001"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.6.0.9002" id="riskyr-0609002">riskyr 0.6.0.9002<a class="anchor" aria-label="anchor" href="#riskyr-0609002"></a></h2>
 <!-- riskyr cube logo: -->
 <p><img src="https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt="riskyr cube" align="right" width="160" style="width: 160px; float: right; border:20;"></p>
 <p>This is the development version of <strong>riskyr</strong> available at <a href="https://github.com/hneth/riskyr/" class="external-link uri">https://github.com/hneth/riskyr/</a>.</p>
@@ -49,15 +49,18 @@
 <p>Changes since last release:</p>
 <!-- Major: -->
 <div class="section level3">
-<h3 id="major-changes-0-6-0-9001">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-0-6-0-9001"></a></h3>
-<ul><li>none yet</li>
+<h3 id="major-changes-0-6-0-9002">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-0-6-0-9002"></a></h3>
+<ul><li>Allow <code><a href="../reference/riskyr.html">riskyr()</a></code> to create a scenario from a 2x2 matrix or table (via a new <code>mx</code> argument):
+<ul><li>its <em>columns</em> are interpreted as the <em>condition</em> (<code>TRUE</code> on the left) and its <em>rows</em> as the <em>decision</em> or <em>outcome</em> (positive on top);<br></li>
+<li>its dimension names and row/column labels are used as the dimension and category labels (unless overridden by explicit label arguments).</li>
+</ul></li>
 </ul><!-- Minor: --></div>
 <div class="section level3">
-<h3 id="minor-changes-0-6-0-9001">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-6-0-9001"></a></h3>
-<ul><li>none yet</li>
+<h3 id="minor-changes-0-6-0-9002">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-6-0-9002"></a></h3>
+<ul><li>Add <code><a href="../reference/flip_matrix.html">flip_matrix()</a></code> to rearrange a 2x2 matrix (transpose and/or swap rows/columns), e.g., to bring a differently sorted matrix into the layout expected by <code><a href="../reference/riskyr.html">riskyr()</a></code>.</li>
 </ul><!-- Micro/details: --></div>
 <div class="section level3">
-<h3 id="details-0-6-0-9001">Details<a class="anchor" aria-label="anchor" href="#details-0-6-0-9001"></a></h3>
+<h3 id="details-0-6-0-9002">Details<a class="anchor" aria-label="anchor" href="#details-0-6-0-9002"></a></h3>
 <ul><li>Maintenance:
 <ul><li>Update documentation;</li>
 <li>Improve tests;</li>
@@ -309,7 +312,7 @@ doi <a href="https://doi.org/10.32614/CRAN.package.riskyr" class="external-link"
 </ul><!-- Background article: --><p>The following <strong>article</strong> provides details on the conceptual and theoretical background:</p>
 <ul><li>Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., &amp; Gaissmaier, W. (2021). Perspectives on the 2x2 matrix: Solving semantically distinct problems based on a shared structure of binary contingencies.<br><em>Frontiers in Psychology</em>, <em>11</em>, 567817. doi <a href="https://doi.org/10.3389/fpsyg.2020.567817" class="external-link">10.3389/fpsyg.2020.567817</a>
 </li>
-</ul><!-- Footer: --><hr><p>[<code>NEWS.md</code> updated on 2026-12-02.]</p>
+</ul><!-- Footer: --><hr><p>[<code>NEWS.md</code> updated on 2026-12-03.]</p>
 <!-- eof -->
 </div>
 </div>

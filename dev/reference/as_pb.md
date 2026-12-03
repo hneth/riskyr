@@ -58,6 +58,7 @@ computes pairs of complements.
 
 Other utility functions:
 [`as_pc()`](https://hneth.github.io/riskyr/dev/reference/as_pc.md),
+[`flip_matrix()`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md),
 [`plot.box()`](https://hneth.github.io/riskyr/dev/reference/plot.box.md),
 [`print.box()`](https://hneth.github.io/riskyr/dev/reference/print.box.md)
 

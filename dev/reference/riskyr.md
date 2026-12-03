@@ -36,6 +36,7 @@ riskyr(
   mi = NA,
   fa = NA,
   cr = NA,
+  mx = NA,
   scen_lng = txt$scen_lng,
   scen_txt = txt$scen_txt,
   scen_src = txt$scen_src,
@@ -209,6 +210,23 @@ numeric information).
   The number of correct rejections
   [`cr`](https://hneth.github.io/riskyr/dev/reference/cr.md) (or true
   negatives).
+
+  A 2x2 matrix or table:
+
+- mx:
+
+  A 2x2 matrix or table (as an alternative to the 4 essential
+  frequencies) from which to create a scenario. The expected layout uses
+  *columns as condition* (with the `TRUE` condition on the *left* and
+  the `FALSE` condition on the *right*) and *rows as decision* (with the
+  positive decision on *top* and the negative decision on the *bottom*),
+  so that `hi = mx[1, 1]`, `fa = mx[1, 2]`, `mi = mx[2, 1]`, and
+  `cr = mx[2, 2]`. When `mx` provides dimension names and row/column
+  labels, these are used as dimension and category labels (unless a
+  corresponding label argument is also provided, which then takes
+  precedence). Use
+  [`flip_matrix`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md)
+  to rearrange a differently sorted matrix. Default: `mx = NA`.
 
   Details and source information:
 
@@ -428,15 +446,159 @@ summary(scen_reoffend)
 plot(scen_reoffend)
 
 
-# 2 ways of defining the same scenario:
-s1 <- riskyr(prev = .5, sens = .5, spec = .5, N = 100)  # s1: define by 3 prob & N
-s2 <- riskyr(hi = 25, mi = 25, fa = 25, cr = 25)        # s2: same scenario by 4 freq
-all.equal(s1, s2)  # should be TRUE
+# 3 alternative ways of defining the same scenario:
+s1 <- riskyr(prev = .50, sens = .80, spec = .60, N = 100)              # 3 prob & N
+s2 <- riskyr(hi = 40, mi = 10, fa = 20, cr = 30)                       # 4 freq
+s3 <- riskyr(mx = matrix(c(40, 10, 20, 30), nrow = 2, byrow = FALSE))  # 2x2 matrix (column-wise)
+all.equal(s1, s2)  # verify as TRUE
+#> [1] TRUE
+all.equal(s1, s3)  # verify as TRUE
 #> [1] TRUE
 
+# Defining a scenario from a 2x2 matrix or table: -----
+# (columns = condition: TRUE left, FALSE right; rows = decision: pos top, neg bottom)
+mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
+s_titanic <- riskyr(scen_lbl = "Titanic", mx = mx)    # dim/category labels taken from mx
+summary(s_titanic)
+#> Scenario:  Titanic 
+#> 
+#> Condition:  Sex 
+#> Decision:  Survived 
+#> Population:  Population 
+#> N =  2201 
+#> Source:  Source information 
+#> 
+#> Probabilities:
+#> 
+#>  Essential probabilities:
+#>      prev      sens      mirt      spec      fart 
+#> 0.7864607 0.7879838 0.2120162 0.7319149 0.2680851 
+#> 
+#>  Other probabilities:
+#>  ppod   PPV   NPV   FDR   FOR   acc 
+#> 0.677 0.915 0.484 0.085 0.516 0.776 
+#> 
+#> Frequencies:
+#> 
+#>  by conditions:
+#>  cond_true cond_false 
+#>       1731        470 
+#> 
+#>  by decision:
+#> dec_pos dec_neg 
+#>    1490     711 
+#> 
+#>  by correspondence (of decision to condition):
+#> dec_cor dec_err 
+#>    1708     493 
+#> 
+#>  4 essential (SDT) frequencies:
+#>   hi   mi   fa   cr 
+#> 1364  367  126  344 
+#> 
+#> Accuracy:
+#> 
+#>  acc:
+#> 0.7760109
+
+# A plain 2x2 matrix (no labels -> defaults are kept):
+riskyr(mx = matrix(c(90, 100, 10, 800), nrow = 2, byrow = TRUE))  # row-wise
+#> $scen_lbl
+#> [1] "Scenario"
+#> 
+#> $popu_lbl
+#> [1] "Population"
+#> 
+#> $N_lbl
+#> [1] "N"
+#> 
+#> $cond_lbl
+#> [1] "True condition"
+#> 
+#> $cond_true_lbl
+#> [1] "present"
+#> 
+#> $cond_false_lbl
+#> [1] "absent"
+#> 
+#> $dec_lbl
+#> [1] "Outcome"
+#> 
+#> $dec_pos_lbl
+#> [1] "positive"
+#> 
+#> $dec_neg_lbl
+#> [1] "negative"
+#> 
+#> $acc_lbl
+#> [1] "Accuracy"
+#> 
+#> $dec_cor_lbl
+#> [1] "correct"
+#> 
+#> $dec_err_lbl
+#> [1] "incorrect"
+#> 
+#> $sdt_lbl
+#> [1] "Cases"
+#> 
+#> $hi_lbl
+#> [1] "TP"
+#> 
+#> $mi_lbl
+#> [1] "FN"
+#> 
+#> $fa_lbl
+#> [1] "FP"
+#> 
+#> $cr_lbl
+#> [1] "TN"
+#> 
+#> $prev
+#> [1] 0.1
+#> 
+#> $sens
+#> [1] 0.9
+#> 
+#> $spec
+#> [1] 0.8888889
+#> 
+#> $fart
+#> [1] 0.1111111
+#> 
+#> $N
+#> [1] 1000
+#> 
+#> $hi
+#> [1] 90
+#> 
+#> $mi
+#> [1] 10
+#> 
+#> $fa
+#> [1] 100
+#> 
+#> $cr
+#> [1] 800
+#> 
+#> $scen_lng
+#> [1] "en/de"
+#> 
+#> $scen_txt
+#> [1] "Description of the current scenario in a short paragraph of text. This description may include several sentences."
+#> 
+#> $scen_src
+#> [1] "Source information"
+#> 
+#> $scen_apa
+#> [1] "Source information in APA format"
+#> 
+#> attr(,"class")
+#> [1] "riskyr"
+
 # Rounding and sampling:
-s3 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s3: w/o rounding
-s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s4: with sampling
+s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s4: w/o rounding
+s5 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, sample = TRUE)  # s5: with sampling
 
 # Note:
 riskyr(prev = .5, sens = .5, spec = .5, hi = 25, mi = 25, fa = 25, cr = 25)  # works (consistent)

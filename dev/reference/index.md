@@ -167,6 +167,8 @@ and data/descriptions.
   : Compute a decision's sensitivity from its miss rate.
 - [`comp_spec()`](https://hneth.github.io/riskyr/dev/reference/comp_spec.md)
   : Compute a decision's specificity from its false alarm rate.
+- [`flip_matrix()`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md)
+  : Rearrange a 2x2 matrix by transposing or swapping rows/columns.
 - [`read_popu()`](https://hneth.github.io/riskyr/dev/reference/read_popu.md)
   : Read population data (from df) into a riskyr scenario (description).
 - [`write_popu()`](https://hneth.github.io/riskyr/dev/reference/write_popu.md)

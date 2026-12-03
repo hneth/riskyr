@@ -49,4 +49,5 @@ object.
 Other utility functions:
 [`as_pb()`](https://hneth.github.io/riskyr/dev/reference/as_pb.md),
 [`as_pc()`](https://hneth.github.io/riskyr/dev/reference/as_pc.md),
+[`flip_matrix()`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md),
 [`print.box()`](https://hneth.github.io/riskyr/dev/reference/print.box.md)
