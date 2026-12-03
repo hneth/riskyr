@@ -95,6 +95,7 @@ Other lists containing current scenario information:
 \code{\link{pal_mbw}},
 \code{\link{pal_mod}},
 \code{\link{pal_org}},
+\code{\link{pal_out}},
 \code{\link{pal_rgb}},
 \code{\link{pal_unikn}},
 \code{\link{pal_vir}},

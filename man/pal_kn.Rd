@@ -23,9 +23,13 @@ pal_kn["hi"] <- "grey" # defines a new color for hits (true positives, TP)
 
 }
 \seealso{
-\code{\link{pal_unikn}} contains more \bold{unikn} colors;
+\code{\link{init_pal}} initializes color information;
 \code{\link{pal}} contains current color information;
-\code{\link{init_pal}} initializes color information.
+\code{\link{pal_org}} for original color palette;
+\code{\link{pal_out}} for an outcome-based scenario color palette;
+\code{\link{pal_mod}} for a richer modern color palette;
+\code{\link{pal_bw}} for a more reduced black-and-white color palette;
+\code{\link{pal_unikn}} contains more \bold{unikn} colors.
 
 Other color palettes:
 \code{\link{pal_bw}},
@@ -34,6 +38,7 @@ Other color palettes:
 \code{\link{pal_mbw}},
 \code{\link{pal_mod}},
 \code{\link{pal_org}},
+\code{\link{pal_out}},
 \code{\link{pal_rgb}},
 \code{\link{pal_unikn}},
 \code{\link{pal_vir}}
@@ -48,6 +53,7 @@ Other lists containing current scenario information:
 \code{\link{pal_mbw}},
 \code{\link{pal_mod}},
 \code{\link{pal_org}},
+\code{\link{pal_out}},
 \code{\link{pal_rgb}},
 \code{\link{pal_unikn}},
 \code{\link{pal_vir}},

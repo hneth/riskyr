@@ -34,6 +34,7 @@ Other color palettes:
 \code{\link{pal_kn}},
 \code{\link{pal_mbw}},
 \code{\link{pal_mod}},
+\code{\link{pal_out}},
 \code{\link{pal_rgb}},
 \code{\link{pal_unikn}},
 \code{\link{pal_vir}}
@@ -48,6 +49,7 @@ Other lists containing current scenario information:
 \code{\link{pal_kn}},
 \code{\link{pal_mbw}},
 \code{\link{pal_mod}},
+\code{\link{pal_out}},
 \code{\link{pal_rgb}},
 \code{\link{pal_unikn}},
 \code{\link{pal_vir}},
