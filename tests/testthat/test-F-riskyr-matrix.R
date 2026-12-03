@@ -45,6 +45,7 @@ test_that("riskyr() builds a scenario from a 2x2 table with correct cells and la
 
 # -- Test riskyr(mx = ...): From a plain matrix ----------------------------------
 
+
 test_that("riskyr() accepts a plain matrix and keeps default labels when none are given", {
 
   s <- riskyr(mx = matrix(c(80, 90, 20, 810), nrow = 2, byrow = FALSE))  # column-wise
@@ -144,7 +145,7 @@ test_that("the 3 input ways (prob, freq, matrix) yield the same scenario", {
   # The matrix maps to the expected cells (hi = mx[1,1], fa = mx[1,2], ...):
   expect_equal(c(s3$hi, s3$fa, s3$mi, s3$cr), c(40, 20, 10, 30))
 
-  # All three define the identical riskyr scenario:
+  # All 3 define the same riskyr scenario:
   expect_equal(s1, s2)
   expect_equal(s1, s3)
 

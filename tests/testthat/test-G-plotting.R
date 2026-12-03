@@ -83,25 +83,35 @@ test_that("key plot arguments run without error", {
 
   pdf(NULL); on.exit(dev.off())
 
-  # Perspectives / layouts:
+  # Perspectives / layouts (using various color palettes):
   expect_no_error(plot_prism(by = "cddc", area = "hr"))
-  expect_no_error(plot_prism(by = "cd"))
+  expect_no_error(plot_prism(by = "cd", col_pal = pal_mod))
 
-  expect_no_error(plot_area(by = "cddc", scale = "f"))
-  expect_no_error(plot_area(scale = "p"))
+  # Area / mosaic plot:
+  expect_no_error(plot_area(by = "cddc", scale = "f", col_pal = pal_kn))
+  expect_no_error(plot_area(scale = "p", col_pal = pal_unikn))
 
-  expect_no_error(plot_fnet(by = "cddc"))
-  expect_no_error(plot_tab(by = "cddc"))
+  # Frequency net:
+  expect_no_error(plot_fnet(by = "cddc", col_pal = pal_mod))
+  expect_no_error(plot_fnet(by = "cd", col_pal = pal_rgb,
+                            arr_c = 2, joint_p = FALSE, p_scale = TRUE))
 
-  # Directions / selections:
-  expect_no_error(plot_bar(dir = 1))
-  expect_no_error(plot_bar(dir = 2))
-  expect_no_error(plot_bar(dir = 3))
+  # Table / 2x2 matrix:
+  expect_no_error(plot_tab(by = "cddc",  col_pal = pal_bw))
+  expect_no_error(plot_tab(by = "cdac",  col_pal = pal_rgb, p_lbl = "all"))
 
-  expect_no_error(plot_curve(what = "all"))
-  expect_no_error(plot_curve(what = c("PPV", "NPV")))
+  # Bars (with directions / selections and color palettes):
+  expect_no_error(plot_bar(dir = 1, col_pal = pal_bwp))
+  expect_no_error(plot_bar(dir = 2, col_pal = pal_mbw))
+  expect_no_error(plot_bar(dir = 3, col_pal = pal_out))
 
-  expect_no_error(plot_plane(what = "PPV"))
+  # Curves:
+  expect_no_error(plot_curve(what = "all", aux_line = TRUE))
+  expect_no_error(plot_curve(what = c("PPV", "NPV", "acc"), uc = .10))
+
+  # Plane:
+  expect_no_error(plot_plane(what = "PPV", step_size = .333))
+  expect_no_error(plot_plane(what = "acc", what_col = "green4", line_col = "gold"))
 
 })
 
