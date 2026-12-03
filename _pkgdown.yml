@@ -1,5 +1,5 @@
 ## _pkgdown.yml | riskyr
-## spds, uni.kn | 2026 11 30
+## spds, uni.kn | 2026 12 03
 ## -------------------------
 
 ## site info: ------
@@ -111,6 +111,7 @@ reference:
     data/descriptions.
   contents:
   - starts_with("comp_")
+  - starts_with("flip_")
   - starts_with("read_")
   - starts_with("write_")
 - title: Visualization
