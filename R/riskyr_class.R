@@ -1301,11 +1301,33 @@ print.summary.riskyr <- function(x = NULL, ...) {
 
 ## - etc.
 
+
 ## (+) ToDo: ----------
 
-## - Flexible inputs: Allow riskyr() to take different kinds of inputs (prob, freq, ...),
-##   until a full object is created.
+## 1. Define a riskyr scenario from a (valid) 2x2 matrix
+##   (using row and column dimension names as condition and decision labels
+##    and row and column labels as cond and dec true and false labels):
 
-## - Allow incomplete riskyr scenarios (e.g., 1 branch of tree)
+# Create example matrices:
+# # Create a 2x2 table/2x2 matrix (using only base R functions):
+# (mx <- base::margin.table(Titanic, c(4, 2)))
+# is_matrix(mx)
+#
+# (df <- i2ds::expand_freq_table(mx))  # as df (using the i2ds package)
+# is_matrix(table(df))                 # as 2x2 table
+#
+# all.equal(mx, table(df))
+
+
+## 2. Add classic scenarios,
+##    e.g., based on Titanic or UCBAdmissions data (from the **datasets** pkg)
+
+
+## 3. Enable flexible inputs:
+##    Allow riskyr() to take different kinds of inputs (prob, freq, ...),
+##    until a full object is created.
+
+## 4. Enable/allow for incomplete riskyr scenarios (e.g., 1 branch of tree)
+
 
 ## eof. ------------------------------------------
