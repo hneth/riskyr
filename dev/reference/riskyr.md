@@ -456,145 +456,19 @@ all.equal(s1, s3)  # verify as TRUE
 #> [1] TRUE
 
 # Defining a scenario from a 2x2 matrix or table: -----
-# (columns = condition: TRUE left, FALSE right; rows = decision: pos top, neg bottom)
+# (columns = condition: TRUE left, FALSE right; rows = decision/outcome: pos top, neg bottom)
 mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
-s_titanic <- riskyr(scen_lbl = "Titanic", mx = mx)    # dim/category labels taken from mx
-summary(s_titanic)
-#> Scenario:  Titanic 
-#> 
-#> Condition:  Sex 
-#> Decision:  Survived 
-#> Population:  Population 
-#> N =  2201 
-#> Source:  Source information 
-#> 
-#> Probabilities:
-#> 
-#>  Essential probabilities:
-#>      prev      sens      mirt      spec      fart 
-#> 0.7864607 0.7879838 0.2120162 0.7319149 0.2680851 
-#> 
-#>  Other probabilities:
-#>  ppod   PPV   NPV   FDR   FOR   acc 
-#> 0.677 0.915 0.484 0.085 0.516 0.776 
-#> 
-#> Frequencies:
-#> 
-#>  by conditions:
-#>  cond_true cond_false 
-#>       1731        470 
-#> 
-#>  by decision:
-#> dec_pos dec_neg 
-#>    1490     711 
-#> 
-#>  by correspondence (of decision to condition):
-#> dec_cor dec_err 
-#>    1708     493 
-#> 
-#>  4 essential (SDT) frequencies:
-#>   hi   mi   fa   cr 
-#> 1364  367  126  344 
-#> 
-#> Accuracy:
-#> 
-#>  acc:
-#> 0.7760109
+mx <- flip_matrix(mx, swap_rows = TRUE, swap_cols = TRUE)  # swap rows and columns
+ti <- riskyr(scen_lbl = "Titanic survival", mx = mx)       # dim/category labels from mx
+# summary(ti)
+# Plot (using pal_out, as diagonal no longer depicts accuracy):
+plot(ti, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
 
-# A plain 2x2 matrix (no labels -> defaults are kept):
-riskyr(mx = matrix(c(90, 100, 10, 800), nrow = 2, byrow = TRUE))  # row-wise
-#> $scen_lbl
-#> [1] "Scenario"
-#> 
-#> $popu_lbl
-#> [1] "Population"
-#> 
-#> $N_lbl
-#> [1] "N"
-#> 
-#> $cond_lbl
-#> [1] "True condition"
-#> 
-#> $cond_true_lbl
-#> [1] "present"
-#> 
-#> $cond_false_lbl
-#> [1] "absent"
-#> 
-#> $dec_lbl
-#> [1] "Outcome"
-#> 
-#> $dec_pos_lbl
-#> [1] "positive"
-#> 
-#> $dec_neg_lbl
-#> [1] "negative"
-#> 
-#> $acc_lbl
-#> [1] "Accuracy"
-#> 
-#> $dec_cor_lbl
-#> [1] "correct"
-#> 
-#> $dec_err_lbl
-#> [1] "incorrect"
-#> 
-#> $sdt_lbl
-#> [1] "Cases"
-#> 
-#> $hi_lbl
-#> [1] "TP"
-#> 
-#> $mi_lbl
-#> [1] "FN"
-#> 
-#> $fa_lbl
-#> [1] "FP"
-#> 
-#> $cr_lbl
-#> [1] "TN"
-#> 
-#> $prev
-#> [1] 0.1
-#> 
-#> $sens
-#> [1] 0.9
-#> 
-#> $spec
-#> [1] 0.8888889
-#> 
-#> $fart
-#> [1] 0.1111111
-#> 
-#> $N
-#> [1] 1000
-#> 
-#> $hi
-#> [1] 90
-#> 
-#> $mi
-#> [1] 10
-#> 
-#> $fa
-#> [1] 100
-#> 
-#> $cr
-#> [1] 800
-#> 
-#> $scen_lng
-#> [1] "en/de"
-#> 
-#> $scen_txt
-#> [1] "Description of the current scenario in a short paragraph of text. This description may include several sentences."
-#> 
-#> $scen_src
-#> [1] "Source information"
-#> 
-#> $scen_apa
-#> [1] "Source information in APA format"
-#> 
-#> attr(,"class")
-#> [1] "riskyr"
+
+# A plain 2x2 matrix (default labels):
+sx <- riskyr(mx = matrix(c(9, 10, 1, 80), nrow = 2, byrow = TRUE))         # row-wise
+plot(sx, main = "A riskyr scenario from a 2x2 matrix", col_pal = pal_rgb)  # accuracy by RGB cols
+
 
 # Rounding and sampling:
 s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s4: w/o rounding

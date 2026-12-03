@@ -30,7 +30,15 @@ Assign `pal <- pal_bw` to use as default color scheme throughout the
 [`pal`](https://hneth.github.io/riskyr/dev/reference/pal.md) contains
 current color information;
 [`init_pal`](https://hneth.github.io/riskyr/dev/reference/init_pal.md)
-initializes color information.
+initializes color information;
+[`pal_org`](https://hneth.github.io/riskyr/dev/reference/pal_org.md) for
+original color palette;
+[`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md) for
+an outcome-based scenario color palette;
+[`pal_mod`](https://hneth.github.io/riskyr/dev/reference/pal_mod.md) for
+a richer modern color palette;
+[`pal_bwp`](https://hneth.github.io/riskyr/dev/reference/pal_bwp.md) for
+a strict b/w color palette (for printing).
 
 Other color palettes:
 [`pal_bwp`](https://hneth.github.io/riskyr/dev/reference/pal_bwp.md),
@@ -39,6 +47,7 @@ Other color palettes:
 [`pal_mbw`](https://hneth.github.io/riskyr/dev/reference/pal_mbw.md),
 [`pal_mod`](https://hneth.github.io/riskyr/dev/reference/pal_mod.md),
 [`pal_org`](https://hneth.github.io/riskyr/dev/reference/pal_org.md),
+[`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md),
 [`pal_rgb`](https://hneth.github.io/riskyr/dev/reference/pal_rgb.md),
 [`pal_unikn`](https://hneth.github.io/riskyr/dev/reference/pal_unikn.md),
 [`pal_vir`](https://hneth.github.io/riskyr/dev/reference/pal_vir.md)
@@ -53,6 +62,7 @@ Other lists containing current scenario information:
 [`pal_mbw`](https://hneth.github.io/riskyr/dev/reference/pal_mbw.md),
 [`pal_mod`](https://hneth.github.io/riskyr/dev/reference/pal_mod.md),
 [`pal_org`](https://hneth.github.io/riskyr/dev/reference/pal_org.md),
+[`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md),
 [`pal_rgb`](https://hneth.github.io/riskyr/dev/reference/pal_rgb.md),
 [`pal_unikn`](https://hneth.github.io/riskyr/dev/reference/pal_unikn.md),
 [`pal_vir`](https://hneth.github.io/riskyr/dev/reference/pal_vir.md),

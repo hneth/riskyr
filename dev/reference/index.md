@@ -226,6 +226,8 @@ Functions for creating graphical representations of riskyr scenarios.
   Modern color palette (in green/blue/orange).
 - [`pal_org`](https://hneth.github.io/riskyr/dev/reference/pal_org.md) :
   Original color palette.
+- [`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md) :
+  Outcome-oriented color palette (in green/blue/bw).
 - [`pal_rgb`](https://hneth.github.io/riskyr/dev/reference/pal_rgb.md) :
   Alternative color palette for graphs (with RGB colors).
 - [`pal_unikn`](https://hneth.github.io/riskyr/dev/reference/pal_unikn.md)

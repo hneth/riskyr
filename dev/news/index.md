@@ -30,6 +30,10 @@ Changes since last release:
   to bring a differently sorted matrix into the layout expected by
   [`riskyr()`](https://hneth.github.io/riskyr/dev/reference/riskyr.md).
 
+- Add `pal_out` as an outcome-based color scheme for scenarios in which
+  the top row of a 2x2 matrix represents positive outcomes (i.e., the
+  diagonal no longer represents accuracy).
+
 ### Details
 
 - Maintenance:

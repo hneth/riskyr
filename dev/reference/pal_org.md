@@ -34,6 +34,7 @@ Other color palettes:
 [`pal_kn`](https://hneth.github.io/riskyr/dev/reference/pal_kn.md),
 [`pal_mbw`](https://hneth.github.io/riskyr/dev/reference/pal_mbw.md),
 [`pal_mod`](https://hneth.github.io/riskyr/dev/reference/pal_mod.md),
+[`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md),
 [`pal_rgb`](https://hneth.github.io/riskyr/dev/reference/pal_rgb.md),
 [`pal_unikn`](https://hneth.github.io/riskyr/dev/reference/pal_unikn.md),
 [`pal_vir`](https://hneth.github.io/riskyr/dev/reference/pal_vir.md)
@@ -48,6 +49,7 @@ Other lists containing current scenario information:
 [`pal_kn`](https://hneth.github.io/riskyr/dev/reference/pal_kn.md),
 [`pal_mbw`](https://hneth.github.io/riskyr/dev/reference/pal_mbw.md),
 [`pal_mod`](https://hneth.github.io/riskyr/dev/reference/pal_mod.md),
+[`pal_out`](https://hneth.github.io/riskyr/dev/reference/pal_out.md),
 [`pal_rgb`](https://hneth.github.io/riskyr/dev/reference/pal_rgb.md),
 [`pal_unikn`](https://hneth.github.io/riskyr/dev/reference/pal_unikn.md),
 [`pal_vir`](https://hneth.github.io/riskyr/dev/reference/pal_vir.md),
