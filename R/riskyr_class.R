@@ -200,13 +200,17 @@
 #' all.equal(s1, s3)  # verify as TRUE
 #'
 #' # Defining a scenario from a 2x2 matrix or table: -----
-#' # (columns = condition: TRUE left, FALSE right; rows = decision: pos top, neg bottom)
+#' # (columns = condition: TRUE left, FALSE right; rows = decision/outcome: pos top, neg bottom)
 #' mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
-#' s_titanic <- riskyr(scen_lbl = "Titanic", mx = mx)    # dim/category labels taken from mx
-#' summary(s_titanic)
+#' mx <- flip_matrix(mx, swap_rows = TRUE, swap_cols = TRUE)  # swap rows and columns
+#' ti <- riskyr(scen_lbl = "Titanic survival", mx = mx)       # dim/category labels from mx
+#' # summary(ti)
+#' # Plot (using pal_out, as diagonal no longer depicts accuracy):
+#' plot(ti, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
 #'
-#' # A plain 2x2 matrix (no labels -> defaults are kept):
-#' riskyr(mx = matrix(c(90, 100, 10, 800), nrow = 2, byrow = TRUE))  # row-wise
+#' # A plain 2x2 matrix (default labels):
+#' sx <- riskyr(mx = matrix(c(9, 10, 1, 80), nrow = 2, byrow = TRUE))         # row-wise
+#' plot(sx, main = "A riskyr scenario from a 2x2 matrix", col_pal = pal_rgb)  # accuracy by RGB cols
 #'
 #' # Rounding and sampling:
 #' s4 <- riskyr(prev = 1/3, sens = 2/3, spec = 6/7, N = 100, round = FALSE)  # s4: w/o rounding
