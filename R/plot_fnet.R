@@ -1,5 +1,5 @@
 ## plot_fnet.R | riskyr
-## 2022 08 09
+## 2026 12 03
 ## Plot frequency net from Binder et al. (2020):
 ## See doi: 10.3389/fpsyg.2020.00750
 ## -----------------------------------------------
@@ -478,11 +478,17 @@ plot_fnet <- function(prev = num$prev,    # probabilities
 
   # f_lbl_sep: Set smart default:
   if ( !is.null(f_lbl) && !is.na(f_lbl) ) {
+
     if (is.na(f_lbl_sep)) {
+
       if (f_lbl == "def" || f_lbl == "namnum" || f_lbl == "namval" || f_lbl == "abbnum" || f_lbl == "abbval") {
+
         f_lbl_sep <- ":\n"  # add an extra line break
+
       } else {
+
         f_lbl_sep <- " = "  # use default
+
       }
     }
   }
@@ -492,9 +498,12 @@ plot_fnet <- function(prev = num$prev,    # probabilities
 
   # No probability labels: Detect special strings:
   if (!is.null(p_lbl)) {
+
     if (is.na(p_lbl) ||
         p_lbl == "" || tolower(p_lbl) == "null" | tolower(p_lbl) == "na") {
+
       p_lbl <- NA  # set to NA or NULL
+
     }
   }
 
@@ -508,9 +517,11 @@ plot_fnet <- function(prev = num$prev,    # probabilities
 
   # sensible defaults (based on area):
   if ( is.na(arr_c) ) {
+
     if (area == "no") { arr_c <- -2 }  # point at far end
     if (area == "hr") { arr_c <- -2 }  # point at far end
     if (area == "sq") { arr_c <-  0 }  # no arrows
+
   }
 
 
@@ -539,8 +550,10 @@ plot_fnet <- function(prev = num$prev,    # probabilities
   # (b) Detect and handle special cases of color equality (e.g., pal_bwp):
   if ( (par("bg") %in% col_pal[1:11]) && # if bg is equal to ANY fbox color AND
        (f_lwd <= tiny_lwd) ) {           # f_lwd is tiny_lwd (default):
+
     f_lwd <- 1
     # lty <- 1
+
   }
 
 
@@ -1379,7 +1392,6 @@ plot_fnet <- function(prev = num$prev,    # probabilities
 
 
   ## Plot diagonal links of joint probabilities (from N to joint frequencies): -----
-  # +++ here now +++
 
   if (joint_p){
 
@@ -1876,4 +1888,3 @@ read_by <- function(by){
 ## ToDo: [2021 01 03] ------
 
 ## eof. ----------
-
