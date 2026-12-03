@@ -75,7 +75,7 @@ pal_out        # shows all color names and current values
 #>            N    cond_true   cond_false      dec_pos      dec_neg      dec_cor 
 #>  "#E6E6E6FC"  "#CCCCCCFC"  "#BFBFBFFC"  "#D9D9D9FC"  "#A6A6A6FC" "olivedrab4" 
 #>      dec_err           hi           mi           fa           cr          ppv 
-#> "steelblue3"    "#B8D989"    "#73C8EA"    "#80B139"    "#1D95C6"    "#F26418" 
+#>    "tomato3"    "#B8D989"    "#73C8EA"    "#80B139"    "#1D95C6"    "#F26418" 
 #>          npv          txt          brd           bg 
 #>    "#1D95C6"  "#000000FC"    "#3E3F3A"      "white" 
 pal_out["fa"]  # shows the current color for the top right cell
