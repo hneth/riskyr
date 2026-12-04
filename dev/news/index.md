@@ -1,6 +1,6 @@
 # Changelog
 
-## riskyr 0.6.0.9002
+## riskyr 0.6.0.9004
 
 ![riskyr
 cube](https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png)
@@ -38,7 +38,7 @@ Changes since last release:
 
 - Maintenance:
   - Update documentation;
-  - Improve tests;
+  - Expand tests, raising code coverage to above 60%;
   - Fix minor bugs.
 
 ------------------------------------------------------------------------
@@ -557,4 +557,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-12-03.\]
+\[`NEWS.md` updated on 2026-12-04.\]

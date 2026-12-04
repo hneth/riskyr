@@ -1,4 +1,4 @@
-# riskyr 0.6.0.9002
+# riskyr 0.6.0.9004
 
 ### A toolbox for rendering risk literacy more transparent
 
@@ -799,7 +799,7 @@ package:
 
 ------------------------------------------------------------------------
 
-\[`README.Rmd` updated on 2026-12-03 by [hn](https://neth.de).\]
+\[`README.Rmd` updated on 2026-12-04 by [hn](https://neth.de).\]
 
 [^1]: Simon, H.A. (1996). *The Sciences of the Artificial* (3rd ed.).
     The MIT Press, Cambridge, MA. (p. 132).
