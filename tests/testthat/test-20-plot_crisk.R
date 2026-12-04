@@ -5,10 +5,25 @@
 # (Output is discarded to a null PDF device.)
 
 
-# Helper: Run a plot call on a null device, checking that it does not fail.
-run_plot <- function(expr) {
+# Helper: Run a plot call on a null device, checking that it does not fail
+# and that it creates the message(s) matching the pattern(s) in msg (if any):
+run_plot <- function(expr, msg = NULL) {
+
   pdf(NULL); on.exit(dev.off())
-  expect_no_error(suppressWarnings(suppressMessages(expr)))
+
+  run <- function() suppressWarnings(expr)
+
+  for (m in msg) {  # wrap call in one expect_message() per message:
+
+    run <- local({
+      f <- run; pat <- m
+      function() expect_message(f(), pat)
+    })
+
+  }
+
+  expect_no_error(run())
+
 }
 
 
@@ -34,18 +49,18 @@ test_that("plot_crisk() runs for all display options", {
 
   run_plot(plot_crisk(x, y))
   run_plot(plot_crisk(x, y, x_from = 40))
-  run_plot(plot_crisk(x, y, x_from = 44))
+  run_plot(plot_crisk(x, y, x_from = 44), msg = "x_from is not in x")
   run_plot(plot_crisk(x, y, x_from = 40, x_to = 60))
-  run_plot(plot_crisk(x, y, x_from = 44, x_to = 64))
+  run_plot(plot_crisk(x, y, x_from = 44, x_to = 64), msg = "x_from is not in x")
   run_plot(plot_crisk(x, y, fit_curve = TRUE))
 
-  run_plot(plot_crisk(x, y, 44, 64, show_pas = TRUE))
-  run_plot(plot_crisk(x, y, 44, 64, show_rem = TRUE))
-  run_plot(plot_crisk(x, y, 44, 64, show_pas = TRUE, show_rem = TRUE))
-  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE))
-  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE, show_pop = TRUE))
-  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE, show_num = TRUE))
-  run_plot(plot_crisk(x, y, 44, 85, show_aux = TRUE, show_pop = TRUE, show_num = TRUE))
+  run_plot(plot_crisk(x, y, 44, 64, show_pas = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 64, show_rem = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 64, show_pas = TRUE, show_rem = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE, show_pop = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 64, show_aux = TRUE, show_num = TRUE), msg = "x_from is not in x")
+  run_plot(plot_crisk(x, y, 44, 85, show_aux = TRUE, show_pop = TRUE, show_num = TRUE), msg = "x_from is not in x")
 
   run_plot(plot_crisk(x, y, x_from = 47, x_to = 67, fit_curve = TRUE,
                       show_pas = TRUE, show_rem = TRUE, show_aux = TRUE,
@@ -53,9 +68,9 @@ test_that("plot_crisk() runs for all display options", {
                       show_grid = TRUE, mar_notes = TRUE))
 
   # data frame input and other scales:
-  run_plot(plot_crisk(data.frame(x = x, y = y), x_from = 44, x_to = 64))
+  run_plot(plot_crisk(data.frame(x = x, y = y), x_from = 44, x_to = 64), msg = "x_from is not in x")
   run_plot(plot_crisk(x = 2:10, y = seq(12, 28, by = 2), x_from = 4.5, x_to = 8.5,
-                      show_aux = TRUE, show_num = TRUE))
+                      show_aux = TRUE, show_num = TRUE), msg = "x_from is not in x")
 
 })
 
@@ -120,8 +135,8 @@ test_that("plot_crisk() handles fitted curves, ranges, labels and deprecated arg
   y <- c(0, 0, 0, 8, 24, 50, 70, 80, 83, 85, 85)
 
   # x_to only (fitted values):
-  run_plot(plot_crisk(x, y, x_to = 60, fit_curve = TRUE))
-  run_plot(plot_crisk(x, y, x_to = 60, fit_curve = TRUE, show_pas = TRUE))
+  run_plot(plot_crisk(x, y, x_to = 60, fit_curve = TRUE), msg = "x_to without x_from")
+  run_plot(plot_crisk(x, y, x_to = 60, fit_curve = TRUE, show_pas = TRUE), msg = "x_to without x_from")
 
   # x_from and x_to off the data, with fitted curve and all parts:
   run_plot(plot_crisk(x, y, x_from = 35, x_to = 72, fit_curve = TRUE,
