@@ -1,5 +1,5 @@
 ## plot_prism.R | riskyr
-## 2022 08 09
+## 2026 12 04
 ## Plot prism: Plot a network diagram of
 ## frequencies (nodes) and probabilities (edges).
 ## -----------------------------------------------
@@ -517,7 +517,7 @@ plot_prism <- function(prev = num$prev,    # probabilities
   if ( cex_lbl == 0 )  { cex_lbl <- .001 }  # other sensible zero
 
   if ( is.null(cex_p_lbl) ) { cex_p_lbl <- .001 }  # sensible zero
-  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- (cex_lbl - .05) }  # default size of cex
+  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- max((cex_lbl - .05), .001) }  # default size of cex (kept positive)
   if ( cex_p_lbl == 0 )  { cex_p_lbl <- .001 } # other sensible zero
 
 
@@ -821,17 +821,13 @@ plot_prism <- function(prev = num$prev,    # probabilities
       mi_x <- (x_min + 1) + (hi_lx) + (fa_lx) + (mi_lx)/2
       cr_x <- (x_min + 1) + (hi_lx) + (fa_lx) + (mi_lx) + (cr_lx)/2
 
-    } else if (by_top == "ac") {
+    } else {  # by_top == "ac"
 
       # by ac: hi cr mi fa
       hi_x <- (x_min + 1) + (hi_lx)/2
       cr_x <- (x_min + 1) + (hi_lx) + (cr_lx)/2
       mi_x <- (x_min + 1) + (hi_lx) + (cr_lx) + (mi_lx)/2
       fa_x <- (x_min + 1) + (hi_lx) + (cr_lx) + (mi_lx) + (fa_lx)/2
-
-    } else {
-
-      message(paste0("Unknown primary perspective: by_top = ", by_top))
 
     } # if (by_top == etc.)
 
@@ -854,17 +850,13 @@ plot_prism <- function(prev = num$prev,    # probabilities
       mi_x <- +1
       cr_x <- +3
 
-    } else if (by_top == "ac") {
+    } else {  # by_top == "ac"
 
       # by ac: hi cr mi fa
       hi_x <- -3
       cr_x <- -1
       mi_x <- +1
       fa_x <- +3
-
-    } else {
-
-      message(paste0("Unknown primary perspective: by_top = ", by_top))
 
     } # if (by_top == etc.)
 
@@ -976,7 +968,7 @@ plot_prism <- function(prev = num$prev,    # probabilities
     # plot label:
     plot_ftype_label("dec_pos", ftype_x, box_2_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
 
-  } else if (by_top == "ac") {
+  } else {  # by_top == "ac"
 
     # (c) by accuracy:
     if (area == "hr") {
@@ -1007,38 +999,6 @@ plot_prism <- function(prev = num$prev,    # probabilities
 
     # plot label:
     plot_ftype_label("dec_cor", ftype_x, box_2_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
-
-  } else {  # default on top: same as (by_top == "cd")
-
-    # (+) by condition:
-    if (area == "hr") {
-
-      # scale dimensions (as sums of SDT dimensions):
-      box_2_1_lx <- (hi_lx + mi_lx)  # lx of cond_true
-      box_2_2_lx <- (fa_lx + cr_lx)  # lx of cond_true
-
-      # adjust x-coordinates to scaled dimensions:
-      box_2_1_x <- (x_min + 1) + box_2_1_lx/2
-      box_2_2_x <- (x_min + 1) + box_2_1_lx + box_2_2_lx/2
-
-    } else if (area == "sq") { # Scale area as square:
-
-      # Compute ly for current scale:
-      box_2_1_ly <- comp_ly_fsqr("cond_true",  area_N = N_area, cur_freq = freq, cur_prob = prob, scale = scale)  # cond_true
-      box_2_2_ly <- comp_ly_fsqr("cond_false", area_N = N_area, cur_freq = freq, cur_prob = prob, scale = scale)  # cond_false
-
-      # Compute lx corresponding to ly:
-      box_2_1_lx <- comp_lx(box_2_1_ly, mf = corr_3, corf = scale_x)  # same, but corrected for aspect ratio
-      box_2_2_lx <- comp_lx(box_2_2_ly, mf = corr_3, corf = scale_x)  # same, but corrected for aspect ratio
-
-    } # if (area == etc.)
-
-    # define boxes:
-    box_2_1 <- make_box("cond_true",  box_2_1_x,  box_2_1_y, box_2_1_lx, box_2_1_ly)
-    box_2_2 <- make_box("cond_false", box_2_2_x,  box_2_2_y, box_2_2_lx, box_2_2_ly)
-
-    # plot label:
-    plot_ftype_label("cond_true", ftype_x, box_2_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
 
   }
 
@@ -1136,7 +1096,7 @@ plot_prism <- function(prev = num$prev,    # probabilities
       # plot label:
       plot_ftype_label("dec_pos", ftype_x, box_4_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
 
-    } else if (by_bot == "ac") {
+    } else {  # by_bot == "ac"
 
       # (c) by accuracy:
       if (area == "hr") {
@@ -1168,39 +1128,6 @@ plot_prism <- function(prev = num$prev,    # probabilities
 
       # plot label:
       plot_ftype_label("dec_cor", ftype_x, box_4_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
-
-    } else {  # default on bot: same as (by_bot == "dc")
-
-      # (+) by decision:
-      if (area == "hr") {
-
-        # scale dimensions (as sums of SDT dimensions):
-        box_4_1_lx <- (hi_lx + fa_lx)  # lx of dec_pos
-        box_4_2_lx <- (mi_lx + cr_lx)  # lx of dec_neg
-
-        # adjust x-coordinates to scaled dimensions:
-        box_4_1_x <- (x_min + 1) + box_4_1_lx/2
-        box_4_2_x <- (x_min + 1) + box_4_1_lx + box_4_2_lx/2
-
-
-      } else if (area == "sq") { # Scale area as square:
-
-        # Compute ly for current scale:
-        box_4_1_ly <- comp_ly_fsqr("dec_pos", area_N = N_area, cur_freq = freq, cur_prob = prob, scale = scale)  # dec_pos
-        box_4_2_ly <- comp_ly_fsqr("dec_neg", area_N = N_area, cur_freq = freq, cur_prob = prob, scale = scale)  # dec_neg
-
-        # Compute lx corresponding to ly:
-        box_4_1_lx <- comp_lx(box_4_1_ly, mf = corr_3, corf = scale_x)  # same, but corrected for aspect ratio
-        box_4_2_lx <- comp_lx(box_4_2_ly, mf = corr_3, corf = scale_x)  # same, but corrected for aspect ratio
-
-      }  # if (area == etc.)
-
-      # define boxes:
-      box_4_1 <- make_box("dec_pos", box_4_1_x,  box_4_1_y, box_4_1_lx, box_4_1_ly)
-      box_4_2 <- make_box("dec_neg", box_4_2_x,  box_4_2_y, box_4_2_lx, box_4_2_ly)
-
-      # plot label:
-      plot_ftype_label("dec_pos", ftype_x, box_4_1_y, lbl_txt = lbl_txt, suffix = ":", pos = ftype_pos, col = pal["txt"], cex = cex_lbl, ...)  # Allow ...!
 
     }
 
@@ -1267,21 +1194,13 @@ plot_prism <- function(prev = num$prev,    # probabilities
     plot_link(box_2_2, box_mi, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - mi !
     plot_link(box_2_2, box_cr, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - cr
 
-  } else if (by_top == "ac") {  # row 2: by accuracy (dec_cor vs. dec_err)
+  } else {  # by_top == "ac"  # row 2: by accuracy (dec_cor vs. dec_err)
 
     ## (c) by accuracy:
     plot_link(box_2_1, box_hi, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_cor - hi: acc_hi
     plot_link(box_2_1, box_cr, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_cor - cr: acc_cr
     plot_link(box_2_2, box_mi, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - mi: err_mi
     plot_link(box_2_2, box_fa, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - fa: err_fa
-
-  } else {  # default on top: same as (by_top == "cd")
-
-    ## (+) by condition:
-    plot_link(box_2_1, box_hi, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # cond_true  - hi
-    plot_link(box_2_1, box_mi, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # cond_true  - mi
-    plot_link(box_2_2, box_fa, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # cond_false - fa
-    plot_link(box_2_2, box_cr, 1, 3, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # cond_false - cr
 
   }
 
@@ -1309,7 +1228,7 @@ plot_prism <- function(prev = num$prev,    # probabilities
       plot_link(box_4_2, box_mi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - mi !
       plot_link(box_4_2, box_cr, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - cr
 
-    } else if (by_bot == "ac") {  # row 4: by accuracy (dec_cor vs. dec_err)
+    } else {  # by_bot == "ac"  # row 4: by accuracy (dec_cor vs. dec_err)
 
       # (c) by accuracy:
       plot_link(box_4_1, box_hi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_cor - hi: acc_hi
@@ -1317,33 +1236,11 @@ plot_prism <- function(prev = num$prev,    # probabilities
       plot_link(box_4_2, box_mi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - mi: err_mi
       plot_link(box_4_2, box_fa, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - fa: err_fa
 
-    } else {  # default on bot: same as (by_bot == "dc")
-
-      # (+) by decision:
-      plot_link(box_4_1, box_hi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_pos - hi
-      plot_link(box_4_1, box_fa, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_pos - fa !
-      plot_link(box_4_2, box_mi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - mi !
-      plot_link(box_4_2, box_cr, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_neg - cr
-
-      ## OLDER default: show 4 boxes (dec_pos / dec_neg) vs. (dec_cor / dec_err):
-
-      # # 2 default boxes:
-      # plot_link(box_4_1, box_hi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = NULL, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_pos - hi / PPV
-      # plot_link(box_4_1, box_fa, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = NULL, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_pos - fa
-      # plot_link(box_4_2, box_mi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = 3, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)     # Allow ...!     # dec_neg - mi
-      # plot_link(box_4_2, box_cr, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 3, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)     # Allow ...!     # dec_neg - cr / NPV
-      #
-      # # 2 additional boxes:
-      # plot_link(box_4_3, box_hi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)     # Allow ...!     # dec_cor - hi
-      # plot_link(box_4_3, box_cr, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)     # Allow ...!     # dec_cor - cr
-      # plot_link(box_4_4, box_mi, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = NULL, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - mi
-      # plot_link(box_4_4, box_fa, 3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = NULL, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!  # dec_err - fa
-
     }
 
     ##   row 5 to 4: ----
 
-    if (by_bot == "cd" || by_bot == "dc" || by_bot == "ac" ) {
+    {  # (by_bot is "cd", "dc" or "ac")
 
       # link to 2 default boxes:
       plot_link(box_5, box_4_1,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal,
@@ -1352,20 +1249,6 @@ plot_prism <- function(prev = num$prev,    # probabilities
       plot_link(box_5, box_4_2,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, lbl_off = 4/4, cex = cex_p_lbl, col_pal = col_pal,
                 p_lwd = p_lwd, p_scale = p_scale,
                 ...)  # Allow ...!
-
-    } else {  # link to 4 boxes (dec_pos / dec_neg) vs. (dec_cor / dec_err):
-
-      # link to 2 default boxes:
-      plot_link(box_5, box_4_1,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, cex = cex_p_lbl, col_pal = col_pal,
-                p_lwd = p_lwd, p_scale = p_scale,
-                ...)  # Allow ...!
-      plot_link(box_5, box_4_2,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 2, lbl_off = 4/4, cex = cex_p_lbl, col_pal = col_pal,
-                p_lwd = p_lwd, p_scale = p_scale,
-                ...)  # Allow ...!
-
-      ## OLDER: link to 2 additional boxes:
-      # plot_link(box_5, box_4_3,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = p_lbl, lbl_pos = 4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!
-      # plot_link(box_5, box_4_4,  3, 1, cur_prob = prob, arr_code = arr_c, lbl_type = "num", lbl_pos = 4, lbl_off = 4/4, cex = cex_p_lbl, col_pal = col_pal, p_lwd = p_lwd, p_scale = p_scale, ...)  # Allow ...!
 
     }
 
@@ -1593,7 +1476,7 @@ read_by <- function(by){
 
   # Use by input:
   # Case 1: Plot 2 perspectives (prism, double tree):
-  if (nchar(by) >= 4) {
+  if (nchar(by) >= 3) {
 
     by_top <- substr(by, 1, 2)  # top perspective (row 2): by = "cd" "dc" "ac"
     by_bot <- substr(by, 3, 4)  # bottom perspective (row 4): by = "cd" "dc" "ac"
