@@ -1,5 +1,5 @@
 
-# riskyr 0.6.0.9004
+# riskyr 0.6.0.9005
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
@@ -34,12 +34,20 @@ Changes since last release:
 
 ## Details
 
+- Fix minor bugs:
+    - `plot_area()` and `plot_tab()` no longer fail when `f_lbl = NULL` (now hides frequency labels like `f_lbl = NA`);  
+    - `plot_area()`, `plot_tab()`, `plot_prism()` and `plot_fnet()` no longer fail when `cex_lbl = NULL` or `0` (as the default `cex_p_lbl` is now kept positive);  
+    - `plot_fnet()` and `plot_prism()` no longer fail when `by` has 3 characters (e.g., `"cdc"`): an invalid 2nd perspective is replaced by a default. 
+
+<!-- Package maintenance: --> 
+
 - Maintenance:  
-    - Fix minor bugs:
-        - `plot_area()` and `plot_tab()` no longer fail when `f_lbl = NULL` (now hides frequency labels like `f_lbl = NA`);  
-        - `plot_area()`, `plot_tab()`, `plot_prism()` and `plot_fnet()` no longer fail when `cex_lbl = NULL` or `0` (as the default `cex_p_lbl` is now kept positive). 
-        - `plot_fnet()` and `plot_prism()` no longer fail when `by` has 3 characters (e.g., `"cdc"`): an invalid 2nd perspective is replaced by a default. 
-    - Expand tests, boosting coverage to 90%; 
+    - Remove unreachable code: 
+        - disabled key-point marking in `plot_area()` and `plot_tab()`, 
+        - polygon links in `plot_link()`, a duplicate `read_by()` in `plot_prism.R`, 
+        - unreachable branches in `is_extreme_prob_set()`, and 
+        - debugging code in `dec_2_base_alt()` and `plot_mar()`); 
+    - Expand tests, boosting code coverage beyond 95%;
     - Update documentation.
 
 
