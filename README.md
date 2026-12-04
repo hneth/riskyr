@@ -30,7 +30,7 @@ downloads](https://cranlogs.r-pkg.org/badges/grand-total/riskyr?color=blue)](htt
 
 <!-- riskyr logo: -->
 
-# riskyr 0.6.0.9002 <img src = "./inst/pix/logo.png" align = "right" alt = "riskyr" width = "160" />
+# riskyr 0.6.0.9004 <img src = "./inst/pix/logo.png" align = "right" alt = "riskyr" width = "160" />
 
 <!-- riskyr logo: -->
 
@@ -864,7 +864,7 @@ package:
 
 ------------------------------------------------------------------------
 
-\[`README.Rmd` updated on 2026-12-03 by [hn](https://neth.de).\]
+\[`README.Rmd` updated on 2026-12-04 by [hn](https://neth.de).\]
 
 <!-- eof -->
 

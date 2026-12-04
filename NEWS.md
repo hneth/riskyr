@@ -1,5 +1,5 @@
 
-# riskyr 0.6.0.9002
+# riskyr 0.6.0.9004
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
@@ -29,13 +29,14 @@ Changes since last release:
 
 - Add `pal_out` as an outcome-based color scheme for scenarios in which the top row of a 2x2 matrix represents positive outcomes (i.e., the diagonal no longer represents accuracy).
 
+
 <!-- Micro/details: --> 
 
 ## Details
 
 - Maintenance:  
     - Update documentation; 
-    - Improve tests; 
+    - Expand tests, raising code coverage to above 60%; 
     - Fix minor bugs.
 
 
@@ -419,6 +420,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-03.]
+[`NEWS.md` updated on 2026-12-04.]
 
 <!-- eof -->
