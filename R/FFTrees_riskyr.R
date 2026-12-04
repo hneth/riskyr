@@ -1,5 +1,5 @@
 ## FFTRees_riskyr.R | riskyr
-## 2022 08 14
+## 2026 12 04
 ## A conversion function / API from FFTrees to riskyr objects
 ## -----------------------------------------------
 
@@ -55,6 +55,11 @@ FFTrees_riskyr <- function(x, data = "train", tree = 1){
   if (inherits(x, "FFTrees") == FALSE){
     stop("Argument x is no FFTrees object")
   }
+
+  # Note: The conversion below requires an FFTrees object (an optional, external package),
+  #       and is excluded from test coverage (see "nocov" markers):
+
+  # nocov start
 
   # Parameters:
   main <- x$params$main
@@ -181,6 +186,8 @@ FFTrees_riskyr <- function(x, data = "train", tree = 1){
   # Output: ----
 
   return(out)
+
+  # nocov end
 
 } # FFTrees_riskyr().
 
