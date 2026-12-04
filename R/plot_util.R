@@ -2007,208 +2007,91 @@ plot_link <- function(box1, box2,                # 2 boxes
                       ...                        # Other graphical parameters
 ) {
 
-  use_poly <- FALSE  # default
-  ## use_poly <- TRUE  # debugging
+  ## Link 2 boxes by a line (via plot_line): ------
 
-  if (!use_poly) {  # link boxes by a line (via plot_line):
+  ## (1) Determine link coordinates:
 
-    ## (A) Link 2 boxes by a line (via plot_line): ------
+  # 1st point:
+  if (is.null(pos1) || pos1 == 0) {
+    x1 <- box1$x  # x in center of box1
+    y1 <- box1$y  # y in center of box1
+  } else if (pos1 == 1) {
+    x1 <- box1$x              # x in center of box1
+    y1 <- box1$y - box1$ly/2  # y at bottom of box1
+  } else if (pos1 == 2) {
+    x1 <- box1$x - box1$lx/2  # x at left of box1
+    y1 <- box1$y              # y in center of box1
+  } else if (pos1 == 3) {
+    x1 <- box1$x              # x in center of box1
+    y1 <- box1$y + box1$ly/2  # y at top of box1
+  } else if (pos1 == 4) {
+    x1 <- box1$x + box1$lx/2  # x at right of box1
+    y1 <- box1$y              # y in center of box1
+  } else if (pos1 == 5) {
+    x1 <- box1$x - box1$lx/2  # x at left of box1
+    y1 <- box1$y - box1$ly/2  # y at bottom of box1
+  } else if (pos1 == 6) {
+    x1 <- box1$x - box1$lx/2  # x at left of box1
+    y1 <- box1$y + box1$ly/2  # y at top of box1
+  } else if (pos1 == 7) {
+    x1 <- box1$x + box1$lx/2  # x at right of box1
+    y1 <- box1$y + box1$ly/2  # y at top of box1
+  } else if (pos1 == 8) {
+    x1 <- box1$x + box1$lx/2  # x at right of box1
+    y1 <- box1$y - box1$ly/2  # y at bottom of box1
+  } else { # default:
+    x1 <- box1$x  # x in center of box1
+    y1 <- box1$y  # y in center of box1
+  }
 
-    ## (1) Determine link coordinates:
+  # 2nd point:
+  if (is.null(pos2) || pos2 == 0) {
+    x2 <- box2$x  # x in center of box2
+    y2 <- box2$y  # y in center of box2
+  } else if (pos2 == 1) {
+    x2 <- box2$x              # x in center of box2
+    y2 <- box2$y - box2$ly/2  # y at bottom of box2
+  } else if (pos2 == 2) {
+    x2 <- box2$x - box2$lx/2  # x at left of box2
+    y2 <- box2$y              # y in center of box2
+  } else if (pos2 == 3) {
+    x2 <- box2$x              # x in center of box2
+    y2 <- box2$y + box2$ly/2  # y at top of box2
+  } else if (pos2 == 4) {
+    x2 <- box2$x + box2$lx/2  # x at right of box2
+    y2 <- box2$y              # y in center of box2
+  } else if (pos2 == 5) {
+    x2 <- box2$x - box2$lx/2  # x at left of box2
+    y2 <- box2$y - box2$ly/2  # y at bottom of box2
+  } else if (pos2 == 6) {
+    x2 <- box2$x - box2$lx/2  # x at left of box2
+    y2 <- box2$y + box2$ly/2  # y at top of box2
+  } else if (pos2 == 7) {
+    x2 <- box2$x + box2$lx/2  # x at right of box2
+    y2 <- box2$y + box2$ly/2  # y at top of box2
+  } else if (pos2 == 8) {
+    x2 <- box2$x + box2$lx/2  # x at right of box2
+    y2 <- box2$y - box2$ly/2  # y at bottom of box2
+  } else { # default:
+    x2 <- box2$x  # x in center of box2
+    y2 <- box2$y  # y in center of box2
+  }
 
-    # 1st point:
-    if (is.null(pos1) || pos1 == 0) {
-      x1 <- box1$x  # x in center of box1
-      y1 <- box1$y  # y in center of box1
-    } else if (pos1 == 1) {
-      x1 <- box1$x              # x in center of box1
-      y1 <- box1$y - box1$ly/2  # y at bottom of box1
-    } else if (pos1 == 2) {
-      x1 <- box1$x - box1$lx/2  # x at left of box1
-      y1 <- box1$y              # y in center of box1
-    } else if (pos1 == 3) {
-      x1 <- box1$x              # x in center of box1
-      y1 <- box1$y + box1$ly/2  # y at top of box1
-    } else if (pos1 == 4) {
-      x1 <- box1$x + box1$lx/2  # x at right of box1
-      y1 <- box1$y              # y in center of box1
-    } else if (pos1 == 5) {
-      x1 <- box1$x - box1$lx/2  # x at left of box1
-      y1 <- box1$y - box1$ly/2  # y at bottom of box1
-    } else if (pos1 == 6) {
-      x1 <- box1$x - box1$lx/2  # x at left of box1
-      y1 <- box1$y + box1$ly/2  # y at top of box1
-    } else if (pos1 == 7) {
-      x1 <- box1$x + box1$lx/2  # x at right of box1
-      y1 <- box1$y + box1$ly/2  # y at top of box1
-    } else if (pos1 == 8) {
-      x1 <- box1$x + box1$lx/2  # x at right of box1
-      y1 <- box1$y - box1$ly/2  # y at bottom of box1
-    } else { # default:
-      x1 <- box1$x  # x in center of box1
-      y1 <- box1$y  # y in center of box1
-    }
+  # (2) Interpret current color info:
+  col_brd <- col_pal["brd"]  # current border color
+  col_txt <- col_pal["txt"]  # current text color
 
-    # 2nd point:
-    if (is.null(pos2) || pos2 == 0) {
-      x2 <- box2$x  # x in center of box2
-      y2 <- box2$y  # y in center of box2
-    } else if (pos2 == 1) {
-      x2 <- box2$x              # x in center of box2
-      y2 <- box2$y - box2$ly/2  # y at bottom of box2
-    } else if (pos2 == 2) {
-      x2 <- box2$x - box2$lx/2  # x at left of box2
-      y2 <- box2$y              # y in center of box2
-    } else if (pos2 == 3) {
-      x2 <- box2$x              # x in center of box2
-      y2 <- box2$y + box2$ly/2  # y at top of box2
-    } else if (pos2 == 4) {
-      x2 <- box2$x + box2$lx/2  # x at right of box2
-      y2 <- box2$y              # y in center of box2
-    } else if (pos2 == 5) {
-      x2 <- box2$x - box2$lx/2  # x at left of box2
-      y2 <- box2$y - box2$ly/2  # y at bottom of box2
-    } else if (pos2 == 6) {
-      x2 <- box2$x - box2$lx/2  # x at left of box2
-      y2 <- box2$y + box2$ly/2  # y at top of box2
-    } else if (pos2 == 7) {
-      x2 <- box2$x + box2$lx/2  # x at right of box2
-      y2 <- box2$y + box2$ly/2  # y at top of box2
-    } else if (pos2 == 8) {
-      x2 <- box2$x + box2$lx/2  # x at right of box2
-      y2 <- box2$y - box2$ly/2  # y at bottom of box2
-    } else { # default:
-      x2 <- box2$x  # x in center of box2
-      y2 <- box2$y  # y in center of box2
-    }
+  # (3) Check if a lbl exists and link is a known prob.
+  #     If so, label it accordingly:
 
-    # (2) Interpret current color info:
-    col_brd <- col_pal["brd"]  # current border color
-    col_txt <- col_pal["txt"]  # current text color
+  if (!is.na(lbl)) {  # lbl is specified:
 
-    # (3) Check if a lbl exists and link is a known prob.
-    #     If so, label it accordingly:
+    # (a) plot line with the current lbl:
+    plot_line(x1, y1, x2, y2, lbl = lbl,
+              col_fill = col_brd, col_txt = col_txt,
+              ...) # Allow ...!
 
-    if (!is.na(lbl)) {  # lbl is specified:
-
-      # (a) plot line with the current lbl:
-      plot_line(x1, y1, x2, y2, lbl = lbl,
-                col_fill = col_brd, col_txt = col_txt,
-                ...) # Allow ...!
-
-    } else {  # lbl is NA: Check whether link is between 2 freq boxes with a known prob:
-
-      pname <- name_prob(box1$name, box2$name)  # try name_prob on box names (freq)!
-
-      if (!is.na(pname)) {  # A pname is found (not NA)/prob is known:
-
-        # determine p_lbl:
-        p_lbl <- label_prob(pname = pname, cur_prob = cur_prob,
-                            lbl_type = lbl_type, lbl_sep = lbl_sep)  # generate p_lbl
-
-
-        # Scale line with p_lwd by current probability value p_val:
-        if (p_scale) {
-          p_lwd <- comp_p_lwd(pname = pname, cur_prob = cur_prob, p_lwd_max = p_lwd)  # scale p_lwd by p_val (using helper function above)
-        }
-        ## not needed:
-        # } else {
-        #  p_lwd <- par("lwd")  # get and set to default lwd
-        # }
-
-        # (b) plot line with this p_lbl and p_lwd:
-        plot_line(x1, y1, x2, y2, lbl = p_lbl,
-                  col_fill = col_brd, col_txt = col_txt,
-                  lwd = p_lwd,  # set lwd to p_lwd
-                  ...) # Allow ...!
-
-      } else {  # NO pname was found by name_prob:
-
-        # (c) plot line as is:
-        plot_line(x1, y1, x2, y2,
-                  lbl = lbl, # preserve/pass lbl
-                  col_fill = col_brd, col_txt = col_txt, ...)
-
-      } # if (!is.na(pname)) etc.
-
-    } # if (!is.na(lbl)) etc.
-
-  } else { # if (use_poly)  # link boxes by a polygon (via plot_poly):
-
-    ## (B) Link 2 boxes by a polygon (via plot_poly): ------
-
-    # (1) Determine polygon coordinates:
-
-    ## 1st edge (box1):
-
-    if (is.null(pos1) || pos1 == 0) { # center:
-
-      # ToDo
-
-    } else if (pos1 == 1) { # bottom:
-
-      # 1st edge: bottom of box1
-      x1 <- box1$x - box1$lx/2  # x1 at left of box1
-      y1 <- box1$y - box1$ly/2  # y1 at bottom of box1
-
-      x2 <- box1$x + box1$lx/2  # x2 at right of box1
-      y2 <- box1$y - box1$ly/2  # y2 at bottom of box1
-
-    } else if (pos1 == 2) { # left:
-
-      # ToDo
-
-    } else if (pos1 == 3) { # top:
-
-      # 1st edge: top of box1
-      x1 <- box1$x - box1$lx/2  # x1 at left of box1
-      y1 <- box1$y + box1$ly/2  # y1 at top of box1
-
-      x2 <- box1$x + box1$lx/2  # x2 at right of box1
-      y2 <- box1$y + box1$ly/2  # y2 at top of box1
-
-    } else if (pos1 == 4) { # right:
-
-      # ToDo
-
-    } # pos1 end.
-
-
-    ## 2nd edge (box2):
-    if (is.null(pos2) || pos1 == 0) { # center:
-
-      # ToDo
-
-    } else if (pos2 == 1) { # bottom:
-
-      # 2nd edge: bottom of box2
-      x3 <- box2$x - box2$lx/2  # x3 at left of box2
-      y3 <- box2$y - box2$ly/2  # y3 at bottom of box2
-
-      x4 <- box2$x + box2$lx/2  # x4 at right of box2
-      y4 <- box2$y - box2$ly/2  # y4 at bottom of box2
-
-    } else if (pos2 == 2) { # left:
-
-      # ToDo
-
-    } else if (pos2 == 3) { # top:
-
-      # 2nd edge: top of box2
-      x3 <- box2$x - box2$lx/2  # x3 at left of box2
-      y3 <- box2$y + box2$ly/2  # y3 at top of box2
-
-      x4 <- box2$x + box2$lx/2  # x4 at right of box2
-      y4 <- box2$y + box2$ly/2  # y4 at top of box2
-
-    } else if (pos2 == 4) { # right:
-
-      # ToDo
-
-    } # pos2 end.
-
-
-    ## (2) Determine link label:
+  } else {  # lbl is NA: Check whether link is between 2 freq boxes with a known prob:
 
     pname <- name_prob(box1$name, box2$name)  # try name_prob on box names (freq)!
 
@@ -2218,15 +2101,32 @@ plot_link <- function(box1, box2,                # 2 boxes
       p_lbl <- label_prob(pname = pname, cur_prob = cur_prob,
                           lbl_type = lbl_type, lbl_sep = lbl_sep)  # generate p_lbl
 
-    }
 
+      # Scale line with p_lwd by current probability value p_val:
+      if (p_scale) {
+        p_lwd <- comp_p_lwd(pname = pname, cur_prob = cur_prob, p_lwd_max = p_lwd)  # scale p_lwd by p_val (using helper function above)
+      }
+      ## not needed:
+      # } else {
+      #  p_lwd <- par("lwd")  # get and set to default lwd
+      # }
 
-    ## (3) Draw polygon:
-    col_poly <- make_transparent("grey", alpha = .25)
+      # (b) plot line with this p_lbl and p_lwd:
+      plot_line(x1, y1, x2, y2, lbl = p_lbl,
+                col_fill = col_brd, col_txt = col_txt,
+                lwd = p_lwd,  # set lwd to p_lwd
+                ...) # Allow ...!
 
-    plot_poly(x1, y1, x2, y2, x3, y3, x4, y4, col_fill = col_poly, lwd = .01, lbl = p_lbl)
+    } else {  # NO pname was found by name_prob:
 
-  } # if (!use_poly) etc.
+      # (c) plot line as is:
+      plot_line(x1, y1, x2, y2,
+                lbl = lbl, # preserve/pass lbl
+                col_fill = col_brd, col_txt = col_txt, ...)
+
+    } # if (!is.na(pname)) etc.
+
+  } # if (!is.na(lbl)) etc.
 
 } # plot_link end.
 
@@ -2709,24 +2609,8 @@ plot_mar <- function(show_freq = TRUE,
   mtext(paste0(imprint_lbl, " "), side = 1, line = 2, adj = 1, col = m_col, cex = m_cex)
 
 
-  ## (3) Outer margin text: ----
+  ## (Note: No outer margin text is used, as n_lines_oma = 0.)
 
-  if (n_lines_oma > 0) {
-
-    m_col <- grey(.14, .99)
-    m_cex <- .75
-
-    ## (7) Note:
-    if (nchar(note) > 0) {
-      note_lbl <- paste0("Note:  ", note, "")
-      mtext(paste0("  ", note_lbl, ""), side = 1, line = 0, adj = 0, col = m_col, cex = m_cex, outer = TRUE)
-    }
-
-    ## (8) Imprint:
-    imprint_lbl <- "" # [\uA9riskyr]"
-    mtext(paste0(imprint_lbl, " "), side = 1, line = 0, adj = 1, col = m_col, cex = m_cex, outer = TRUE)
-
-  }
 
   ## (4) Finish: ----
 

@@ -1,5 +1,5 @@
 ## comp_util.R | riskyr
-## 2026 12 03
+## 2026 12 04
 ## Generic utility functions:
 ## -----------------------------------------------
 
@@ -820,21 +820,11 @@ is_extreme_prob_set <- function(prev,
     warning("Extreme case (prev = 0 & spec = 0):\n  N fa (FP) cases; 0 cond_true or dec_true cases; PPV = NaN.")
     val <- TRUE
 
-  } else if ((prev == 0) & (fart == 1)) {  # 3b. prev zero and fart perfect (i.e., spec zero):
-
-    warning("Extreme case (prev = 0 & fart = 1):\n  N fa (FP) cases; 0 cond_true or dec_true cases; PPV = NaN.")
-    val <- TRUE
-
   }
 
   else if ((prev == 0) & (spec == 1)) {   # 4a. prev zero and spec perfect:
 
     warning("Extreme case (prev = 0 & spec = 1):\n  N cr (TN) cases; 0 cond_true or dec_false cases; NPV = NaN.")
-    val <- TRUE
-
-  } else if ((prev == 0) & (fart == 0)) {  # 4b. prev zero and fart zero (i.e., spec perfect):
-
-    warning("Extreme case (prev = 0 & fart = 0):\n  N cr (TN) cases; 0 cond_true or dec_false cases; NPV = NaN.")
     val <- TRUE
 
   }
@@ -844,22 +834,12 @@ is_extreme_prob_set <- function(prev,
     warning("Extreme case (sens = 0 & spec = 1):\n  0 hi (TP) and 0 fa (FP) cases; 0 dec_pos cases; PPV = NaN.")
     val <- TRUE
 
-  } else if ((sens == 0) & (fart == 0)) {  # 5b. sens zero and fart zero (i.e., spec perfect):
-
-    warning("Extreme case (sens = 0 & fart = 0):\n  0 hi (TP) and 0 fa (FP) cases; 0 dec_pos cases; PPV = NaN.")
-    val <- TRUE
-
   }
 
 
   else if ((sens == 1) & (spec == 0)) {   # 6a. sens perfect and spec zero (i.e., fart perfect):
 
     warning("Extreme case (sens = 1 & spec = 0):\n  0 mi (FN) and 0 cr (TN) cases; 0 dec_neg cases; NPV = NaN.")
-    val <- TRUE
-
-  } else if ((sens == 1) & (fart == 1)) {  # 6b. sens perfect and fart perfect (i.e., spec zero):
-
-    warning("Extreme case (sens = 1 & fart = 1):\n  0 mi (FN) and 0 cr (TN) cases; 0 dec_neg cases; NPV = NaN.")
     val <- TRUE
 
   }
@@ -2020,16 +2000,10 @@ dec_2_base <- function(x, base = 2, exp = 0) {
 dec_2_base_alt <- function(x, base = 2, exp = 0){
 
   # Prepare:
-  fb <- FALSE  # provide user feedback (4debugging)
-
   x <- as.numeric(x)  # x denotes value (in decimal notation)
 
   # Main:
   if (x < base) { # stop:
-
-    if (fb){
-      message(paste0("Stop at x = ", x, ", ", "exp = ", exp, ": "))
-    }
 
     if (x == 0){
       return()  # no leading zero
@@ -2045,15 +2019,6 @@ dec_2_base_alt <- function(x, base = 2, exp = 0){
 
     # next_x <- x %/% base
     next_x <- x - dig_val
-
-    # Feedback:
-    if (fb){
-      message(paste0("x = ", x, ", ", "exp = ", exp, ": "))
-      message(paste0("cur_rem = ", cur_rem, ", ",
-                     "cur_dig = ", cur_dig, ", ",
-                     "dig_val = ", dig_val, ", ",
-                     "next_x = ", next_x, "."))
-    }
 
     # Recurse:
     paste0(dec_2_base_alt(x = next_x, base = base, exp = (exp + 1)), cur_dig, collapse = "")
