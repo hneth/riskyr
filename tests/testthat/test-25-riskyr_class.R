@@ -193,17 +193,25 @@ test_that("riskyr() uses dimension names and labels of a matrix (or messages)", 
   expect_equal(c(s$hi, s$mi, s$fa, s$cr), c(30, 10, 15, 45))
 
   # Explicit labels override those of the matrix (with a message):
-  expect_message(riskyr(mx = mx, cond_lbl = "C", dec_lbl = "D"), "Using the provided")
+  expect_message(expect_message(riskyr(mx = mx, cond_lbl = "C", dec_lbl = "D"),
+                                "Using the provided 'cond_lbl'"),
+                 "Using the provided 'dec_lbl'")
 
-  expect_message(riskyr(mx = mx, cond_true_lbl = "T", cond_false_lbl = "F",
-                        dec_pos_lbl = "P", dec_neg_lbl = "N"), "Using the provided")
+  expect_message(expect_message(expect_message(expect_message(
+    riskyr(mx = mx, cond_true_lbl = "T", cond_false_lbl = "F",
+           dec_pos_lbl = "P", dec_neg_lbl = "N"),
+    "Using the provided 'cond_true_lbl'"),
+    "Using the provided 'cond_false_lbl'"),
+    "Using the provided 'dec_pos_lbl'"),
+    "Using the provided 'dec_neg_lbl'")
 
   # Data frames and plain matrices are coerced; invalid input errors:
   expect_equal(riskyr(mx = as.data.frame(matrix(c(30, 10, 15, 45), 2)))$hi, 30)
 
   expect_equal(riskyr(mx = matrix(c(30, 10, 15, 45), 2))$N, 100)
 
-  expect_error(riskyr(mx = matrix(1:6, 2)), "valid 2x2")
+  expect_message(expect_error(riskyr(mx = matrix(1:6, 2)), "valid 2x2"),
+                 "mx does not have 2 columns")
 
 })
 
