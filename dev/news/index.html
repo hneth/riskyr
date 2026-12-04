@@ -63,9 +63,16 @@
 <div class="section level3">
 <h3 id="details-0-6-0-9004">Details<a class="anchor" aria-label="anchor" href="#details-0-6-0-9004"></a></h3>
 <ul><li>Maintenance:
-<ul><li>Update documentation;</li>
-<li>Expand tests, raising code coverage to above 60%;</li>
-<li>Fix minor bugs.</li>
+<ul><li>Fix minor bugs:
+<ul><li>
+<code><a href="../reference/plot_area.html">plot_area()</a></code> and <code><a href="../reference/plot_tab.html">plot_tab()</a></code> no longer fail when <code>f_lbl = NULL</code> (now hides frequency labels like <code>f_lbl = NA</code>);<br></li>
+<li>
+<code><a href="../reference/plot_area.html">plot_area()</a></code>, <code><a href="../reference/plot_tab.html">plot_tab()</a></code>, <code><a href="../reference/plot_prism.html">plot_prism()</a></code> and <code><a href="../reference/plot_fnet.html">plot_fnet()</a></code> no longer fail when <code>cex_lbl = NULL</code> or <code>0</code> (as the default <code>cex_p_lbl</code> is now kept positive).</li>
+<li>
+<code><a href="../reference/plot_fnet.html">plot_fnet()</a></code> and <code><a href="../reference/plot_prism.html">plot_prism()</a></code> no longer fail when <code>by</code> has 3 characters (e.g., <code>"cdc"</code>): an invalid 2nd perspective is replaced by a default.</li>
+</ul></li>
+<li>Expand tests, boosting coverage to 90%;</li>
+<li>Update documentation.</li>
 </ul></li>
 </ul><!-- Development version: --><!-- The current development version of **riskyr** is available at <https://github.com/hneth/riskyr/>. --><!-- Previous version: --><hr></div>
 </div>
