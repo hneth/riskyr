@@ -1,5 +1,5 @@
-# Tests (C): Known-value anchors
-# 2026 12 03
+# Tests (E): Known-value anchors
+# 2026 12 04
 # ------------------------------
 
 # Goal: These pin EXACT numeric outputs for a few well-defined inputs, so that any
@@ -115,6 +115,52 @@ test_that("comp_min_N() returns the minimum (power-of-10) N for a given min_freq
   expect_equal(comp_min_N(.50, .50, .50),  10)   # all cells = .25      -> N*.25 >= 1 ->  10
   expect_equal(comp_min_N(.10, .80, .90, min_freq = 10), 1000)  # larger min_freq -> larger N
   expect_equal(comp_min_N(.10, .80, .90, min_freq =  0),    1)  # no constraint   -> N = 1
+
+})
+
+
+# -- Cumulative risk (comp_cum_risk.R, internal functions) ------------------
+
+test_that("apply_risk() partitions a population by repeated risk", {
+
+  # risk r = .25 over t = 2 periods partitions pc = 100 by number of events:
+  expect_equal(riskyr:::apply_risk(r = .25, t = 2, pc = 100),
+               c(6.25, 18.75, 18.75, 56.25))
+
+  # a partition always sums back to the starting population:
+  expect_equal(sum(riskyr:::apply_risk(r = .25, t = 2, pc = 100)), 100)
+  expect_equal(sum(riskyr:::apply_risk(r = .10, t = 4, pc = 1000)), 1000)
+
+})
+
+test_that("comp_ps() and comp_ev() split path probabilities and event counts", {
+
+  expect_equal(riskyr:::comp_ps(r = .5, t = 2, p = 100), c(25, 25, 25, 25))
+  expect_equal(riskyr:::comp_ev(r = .5, t = 2), c(2, 1, 1, 0))  # events per path
+  expect_equal(sum(riskyr:::comp_ps(r = .3, t = 3, p = 100)), 100)
+
+})
+
+test_that("comp_ev_p() combines event counts and probabilities", {
+
+  out <- riskyr:::comp_ev_p(r = .5, t = 2)
+  expect_equal(names(out), c("2x", "1x", "1x", "0x"))
+  expect_equal(unname(out), c(25, 25, 25, 25))
+  expect_equal(sum(out), 100)
+
+})
+
+test_that("comp_cum_ps() generates a cumulative-risk partition per period", {
+
+  cum <- riskyr:::comp_cum_ps(r = .1, t = 3)
+  expect_type(cum, "list")
+  expect_length(cum, 3)
+
+  # each period's partition sums to the starting population (100):
+  for (period in cum) expect_equal(sum(period), 100)
+
+  # the final period has 2^3 = 8 outcome paths:
+  expect_length(cum[[3]], 8)
 
 })
 

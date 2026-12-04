@@ -1,5 +1,5 @@
-# Tests (E): Object integrity
-# 2026 12 02
+# Tests (G): Object integrity
+# 2026 12 04
 # ---------------------------
 
 # Verify that riskyr() builds a well-formed object and that its S3 methods

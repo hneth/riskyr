@@ -1,8 +1,8 @@
-# Tests (B): Input validation added to computing functions
-# 2026 12 02
+# Tests (A): Input validation added to computing functions
+# 2026 12 04
 # --------------------------------------------------------
 
-# Goal: These lock in the validation behavior:
+# Goal: These tests lock in the validation behavior:
 # Invalid or incomplete input sets yield NA (with a warning)
 # rather than silently computing invalid values.
 
@@ -24,6 +24,7 @@ test_that("metric functions reject invalid probability inputs with NA + warning"
   expect_true(is.na(acc))
 
 })
+
 
 test_that("metric functions compute normally for valid inputs", {
 
@@ -58,6 +59,7 @@ test_that("is_valid_freq_set() verifies a set of 4 frequencies", {
 
 })
 
+
 # -- Frequency-based functions ----------
 
 test_that("frequency functions validate their inputs", {
@@ -71,6 +73,7 @@ test_that("frequency functions validate their inputs", {
   expect_null(pop)
 
 })
+
 
 test_that("frequency functions compute normally for valid inputs", {
 
@@ -112,6 +115,72 @@ test_that("comp_freq_freq() validates its frequency inputs", {
 
   expect_warning(f_neg <- comp_freq_freq(-1, 5, 3, 20))
   expect_true(is.na(f_neg$N))
+
+})
+
+
+# -- comp_util: verification predicates ----------
+
+test_that("is_prob() / is_perc() / is_freq() verify their value ranges", {
+
+  expect_true(is_prob(.5))
+  expect_true(is_prob(c(.1, .9)))              # vector-safe
+  expect_false(suppressWarnings(is_prob(2)))   # out of [0, 1]
+  expect_false(suppressWarnings(is_prob(NA)))
+
+  expect_true(is_perc(50))
+  expect_true(is_perc(100))
+  expect_false(suppressWarnings(is_perc(150)))  # out of [0, 100]
+  expect_false(suppressWarnings(is_perc(-1)))
+
+  expect_true(is_freq(c(1, 2)))
+  expect_false(suppressWarnings(is_freq(1.5)))  # non-integer
+  expect_false(suppressWarnings(is_freq(-1)))   # negative
+
+})
+
+
+test_that("is_integer() and is_complement() verify numeric properties", {
+
+  expect_true(is_integer(3))
+  expect_true(is_integer(-2))
+  expect_false(is_integer(3.5))
+
+  expect_true(is_complement(.3, .7))
+  expect_true(is_complement(1, 0))
+  expect_false(suppressWarnings(is_complement(.3, .6)))
+
+})
+
+
+test_that("probability-set predicates verify validity and sufficiency", {
+
+  expect_true(is_valid_prob_pair(.3, .7))
+  expect_false(suppressWarnings(is_valid_prob_pair(.3, .6)))
+
+  expect_true(is_valid_prob_set(prev = .1, sens = .8, mirt = NA, spec = .9, fart = NA))
+
+  expect_true(is_suff_prob_set(prev = .1, sens = .8, mirt = NA, spec = .9, fart = NA))
+  expect_false(suppressWarnings(
+    is_suff_prob_set(prev = .1, sens = NA, mirt = NA, spec = NA, fart = NA)))  # under-specified
+
+  expect_true(suppressWarnings(is_extreme_prob_set(prev = 1, sens = 1, spec = .9)))
+
+})
+
+
+# -- comp_util: probability <-> percentage conversions ----------
+
+test_that("as_pc() and as_pb() convert between probabilities and percentages", {
+
+  expect_equal(as_pc(.5), 50)
+  expect_equal(as_pc(.12345, n_digits = 2), 12.35)
+  expect_equal(as_pc(1/3, n_digits = 1), 33.3)
+
+  expect_equal(as_pb(50), 0.5)
+  expect_equal(as_pb(12.5, n_digits = 4), 0.125)
+
+  expect_equal(as_pb(as_pc(.42)), .42)  # round-trip
 
 })
 

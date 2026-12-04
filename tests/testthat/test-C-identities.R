@@ -1,5 +1,5 @@
-# Tests (A): Mathematical identities / invariants
-# 2026 12 02
+# Tests (C): Mathematical identities / invariants
+# 2026 12 04
 # -----------------------------------------------
 
 # Goal: These verify relationships that must ALWAYS hold between riskyr's computations,
