@@ -1,5 +1,5 @@
 ## plot_fnet.R | riskyr
-## 2026 12 03
+## 2026 12 04
 ## Plot frequency net from Binder et al. (2020):
 ## See doi: 10.3389/fpsyg.2020.00750
 ## -----------------------------------------------
@@ -538,7 +538,7 @@ plot_fnet <- function(prev = num$prev,    # probabilities
   if ( cex_lbl == 0 )  { cex_lbl <- .001 }  # other sensible zero
 
   if ( is.null(cex_p_lbl) ) { cex_p_lbl <- .001 }  # sensible zero
-  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- (cex_lbl - .05) }  # default size of cex
+  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- max((cex_lbl - .05), .001) }  # default size of cex (kept positive)
   if ( cex_p_lbl == 0 )  { cex_p_lbl <- .001 } # other sensible zero
 
 
@@ -1806,7 +1806,7 @@ read_by <- function(by){
 
   # Use by input:
   # Case 1: Plot 2 perspectives (prism, double tree):
-  if (nchar(by) >= 4) {
+  if (nchar(by) >= 3) {
 
     by_top <- substr(by, 1, 2)  # top perspective (row 2): by = "cd" "dc" "ac"
     by_bot <- substr(by, 3, 4)  # bottom perspective (row 4): by = "cd" "dc" "ac"
