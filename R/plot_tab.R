@@ -1,5 +1,5 @@
 ## plot_tab.R | riskyr
-## 2022 08 09
+## 2026 12 04
 ## Plot contingency/frequency table
 ## (based on plot_area.R).
 ## -----------------------------------------------
@@ -538,6 +538,8 @@ plot_tab <- function(prev = num$prev,    # probabilities
         f_lbl_sep <- " = "  # use default
       }
     }
+  } else if (is.na(f_lbl_sep)) {  # f_lbl is NULL or NA (no labels), but separator still needs a value:
+    f_lbl_sep <- " = "  # use default
   }
 
   ## 3. Prob links: ----
@@ -569,7 +571,7 @@ plot_tab <- function(prev = num$prev,    # probabilities
   if ( cex_lbl == 0 )  { cex_lbl <- .001 }  # other sensible zero
 
   if ( is.null(cex_p_lbl) ) { cex_p_lbl <- .001 }  # sensible zero
-  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- (cex_lbl - .05) }  # default size of cex
+  if ( is.na(cex_p_lbl) ) { cex_p_lbl <- max((cex_lbl - .05), .001) }  # default size of cex (kept positive)
   if ( cex_p_lbl == 0 )  { cex_p_lbl <- .001 } # other sensible zero
 
 

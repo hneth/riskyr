@@ -1,5 +1,5 @@
 ## plot_util.R | riskyr
-## 2025 11 07
+## 2026 12 04
 ## --------------------
 
 ## (0) Generic plotting functions: ----------
@@ -188,8 +188,8 @@ label_freq <- function(fname,
   f_type <- NA
 
   # Lowercase:
-  fname <- tolower(fname)  # to facilitate checks:
-  lbl_type <- tolower(lbl_type)
+  if (!is.null(fname)) { fname <- tolower(fname) }          # to facilitate checks (but keep NULL as NULL):
+  if (!is.null(lbl_type)) { lbl_type <- tolower(lbl_type) } # (as tolower(NULL) is character(0))
 
   # If lbl_type is "no"/NA/NULL or "nil":
   if ( is.null(fname) || is.na(fname) ||
