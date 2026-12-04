@@ -24,5 +24,14 @@ test_that("init_num() builds a valid num list (completing complements and N)", {
 })
 
 
+test_that("init_num() computes a minimum N (with a warning) when N is unknown", {
+
+  expect_warning(num <- init_num(prev = .15, sens = .85, spec = .75, N = NA), "Unknown population size N")
+
+  expect_equal(num$N, 100)
+
+})
+
+
 # ----------
 # eof.

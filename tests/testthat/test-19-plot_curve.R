@@ -144,5 +144,49 @@ test_that("plot_curve() handles prev_range, uncertainty polygons and scales", {
 })
 
 
+test_that("plot_curve() handles colors, high prevalence, deprecated and default arguments", {
+
+  pdf(NULL); on.exit(dev.off())
+
+  # Color vectors (one color per metric):
+  run_plot(plot_curve(prev = .15, sens = .85, spec = .75,
+                      what = c("prev", "PPV", "NPV", "ppod", "acc"),
+                      what_col = c("red", "blue", "green", "orange", "purple")))
+  run_plot(plot_curve(prev = .15, sens = .85, spec = .75,
+                      what = c("PPV", "NPV"), what_col = c("blue", "green")))
+
+  # High prevalence (labels on the left), with and without raised points:
+  for (pv in c(.60, .85, .95, .99)) {
+
+    run_plot(plot_curve(prev = pv, sens = .85, spec = .75, what = "all", mar_notes = TRUE))
+    run_plot(plot_curve(prev = pv, sens = .60, spec = .60, what = "all", uc = .05))
+
+  }
+
+  # Very low prevalence and several values with uncertainty:
+  run_plot(plot_curve(prev = .005, sens = .85, spec = .75, what = "all", uc = .2))
+  run_plot(plot_curve(prev = c(.005, .5, .9), sens = .85, spec = .75, what = "all", uc = .1))
+
+  # Only mirt and fart (and no prev):
+  run_plot(plot_curve(prev = NA, sens = NA, mirt = .15, spec = NA, fart = .25))
+
+  # Default selection and labels:
+  run_plot(plot_curve(what = "def"))
+  run_plot(plot_curve(what = "default"))
+  run_plot(plot_curve(main = NULL, sub = NULL))
+  run_plot(plot_curve(cex_lbl = .4))
+
+  # Deprecated title:
+  expect_message(plot_curve(title_lbl = "Old title"), "deprecated")
+
+  # Uncertainty note in margin:
+  run_plot(plot_curve(prev = .15, sens = .85, spec = .75, uc = .1, mar_notes = TRUE))
+
+  # Unknown prevalence input:
+  expect_message(plot_curve(prev = NA), "No prevalence value")
+
+})
+
+
 # ----------
 # eof.

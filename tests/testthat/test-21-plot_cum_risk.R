@@ -37,5 +37,50 @@ test_that("plot_cbar() runs for cumulative-risk bars", {
 })
 
 
+test_that("plot_cbar() corrects or comments on unusual arguments (with messages)", {
+
+  pdf(NULL); on.exit(dev.off())
+
+  expect_message(plot_cbar(r = 1.5, t = 2), "need to be in")
+
+  expect_message(plot_cbar(r = .5, t = 2, bar_width = 2), "bar_width should be")
+
+  expect_message(plot_cbar(r = .5, t = 2, show_trans = 9), "show_trans should be")
+
+  expect_message(plot_cbar(r = .5, t = 2, show_n = TRUE, show_ev = TRUE), "Setting shown_ev = FALSE")
+
+  expect_message(plot_cbar(r = .5, t = 2, show_bin = TRUE, show_ev = TRUE), "Setting shown_ev = FALSE")
+
+})
+
+
+test_that("plot_cbar() runs for all transition displays, population sizes and labels", {
+
+  pdf(NULL); on.exit(dev.off())
+
+  for (st in 0:3) {
+
+    for (hz in c(TRUE, FALSE)) {
+
+      expect_no_error(plot_cbar(r = .5, t = 3, show_trans = st, horizontal = hz))
+
+    }
+
+  }
+
+  # Axis labels depend on N (100: "Percentage", 1: "Probability", else: "Frequency"):
+  for (n in c(100, 1, 50)) {
+
+    expect_no_error(plot_cbar(r = .5, t = 3, N = n, N_max = n))
+
+  }
+
+  expect_no_error(plot_cbar(r = .5, t = 3, show_n = TRUE, show_ev = FALSE))
+
+  expect_no_error(plot_cbar(r = .5, t = 3, show_bin = TRUE, show_ev = FALSE))
+
+})
+
+
 # ----------
 # eof.

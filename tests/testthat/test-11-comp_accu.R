@@ -45,5 +45,36 @@ test_that("The accuracy metrics (comp_accu / comp_accu_prob) have known values",
 })
 
 
+test_that("comp_accu_freq() and comp_accu_prob() warn about an invalid weight w", {
+
+  expect_warning(comp_accu_freq(hi = 10, mi = 5, fa = 3, cr = 20, w = 2), "weighting parameter w")
+
+  expect_warning(comp_accu_prob(prev = .15, sens = .85, spec = .75, w = 2), "weighting parameter w")
+
+})
+
+
+test_that("comp_accu_freq() corrects a zero denominator of mcc (with a warning)", {
+
+  # No positive decisions (hi = fa = 0) => mcc denominator is 0:
+  expect_warning(accu <- comp_accu_freq(hi = 0, mi = 5, fa = 0, cr = 5), "denominator of 0")
+
+  expect_equal(accu$mcc, 0)
+
+})
+
+
+test_that("comp_accu_prob() corrects a zero denominator of mcc and rejects invalid sets", {
+
+  # No prevalence (hi = mi = 0) => mcc denominator is 0:
+  expect_warning(accu <- comp_accu_prob(prev = 0, sens = .5, spec = .9), "denominator of 0")
+
+  expect_equal(accu$mcc, 0)
+
+  expect_warning(comp_accu_prob(prev = 2, sens = .5, spec = .5), "valid set of essential probabilities")
+
+})
+
+
 # ----------
 # eof.

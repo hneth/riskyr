@@ -325,5 +325,53 @@ test_that("plot_cbox() draws a box with optional labels", {
 })
 
 
+test_that("label_prob() labels names of accuracy-based probabilities", {
+
+  pr <- comp_prob(prev = .15, sens = .85, spec = .75)
+
+  expect_equal(label_prob("acc_hi", lbl_type = "namnum", cur_prob = pr), "p(hi | dec_cor) = 16.7%")
+
+  expect_equal(label_prob("acc_hi", lbl_type = "nam", cur_prob = pr), "p(hi | dec_cor)")
+
+  expect_match(label_prob("err_fa", lbl_type = "def", cur_prob = pr), "^p\\(fa\\|err\\) = ")
+
+  for (pn in c("acc_hi", "acc_cr", "err_mi", "err_fa")) {
+
+    for (lt in c("nam", "namnum", "def", "num")) {
+
+      expect_no_error(label_prob(pn, lbl_type = lt, cur_prob = pr))
+
+    }
+
+  }
+
+})
+
+
+test_that("label_prob() labels values that are not probabilities as numbers", {
+
+  pr <- comp_prob(prev = .15, sens = .85, spec = .75)
+  pr$sens <- 2  # not a probability
+
+  expect_equal(suppressWarnings(label_prob("sens", lbl_type = "num", cur_prob = pr)), "2")
+
+  expect_equal(suppressWarnings(label_prob("sens", lbl_type = "namnum", cur_prob = pr)), "Sensitivity = 2")
+
+  expect_equal(suppressWarnings(label_prob("sens", lbl_type = "def", cur_prob = pr)), "sens = 2")
+
+})
+
+
+test_that("label_freq() shortens names containing a dot", {
+
+  fr <- comp_freq(prev = .15, sens = .85, spec = .75, N = 1000)
+
+  expect_equal(label_freq("cond.true", lbl_type = "abb", cur_freq = fr), "true")
+
+  expect_equal(label_freq("freq.hi", lbl_type = "abb", cur_freq = fr), "hi")
+
+})
+
+
 # ----------
 # eof.

@@ -91,5 +91,77 @@ test_that("read_by() handles perspectives of any length", {
 })
 
 
+test_that("plot_fnet() scales square areas for all perspective combinations", {
+
+  by2 <- c("cddc", "cdac", "dccd", "dcac", "accd", "acdc")
+
+  for (b in by2) {
+
+    for (sc in c("p", "f")) {
+
+      run_plot(plot_fnet(prev = .15, sens = .85, spec = .75, N = 100,
+                         by = b, area = "sq", scale = sc, mar_notes = TRUE))
+
+    }
+
+  }
+
+  # Single perspectives with squares:
+  for (b in c("cd", "dc", "ac")) {
+
+    run_plot(plot_fnet(prev = .15, sens = .85, spec = .75, N = 100, by = b, area = "sq"))
+
+  }
+
+})
+
+
+test_that("plot_fnet() corrects unusual argument values", {
+
+  pdf(NULL); on.exit(dev.off())
+
+  # Invalid probabilities (falls back to global values):
+  expect_message(plot_fnet(prev = 2, sens = .8, spec = .7), "No valid set of probabilities")
+
+  # Deprecated title argument:
+  expect_message(plot_fnet(title_lbl = "Old title"), "deprecated")
+
+  # Area synonyms and defaults:
+  for (a in list(NA, NULL, "none", "fix", "hbar", "bar", "squares", "square", "SQ")) {
+
+    run_plot(plot_fnet(area = a))
+
+  }
+
+  run_plot(plot_fnet(scale = NA))
+  run_plot(plot_fnet(scale = NULL))
+
+  # Labels, sizes and line widths:
+  run_plot(plot_fnet(main = NULL, sub = NA))
+  run_plot(plot_fnet(main = NA, sub = ""))
+  run_plot(plot_fnet(cex_lbl = NULL, cex_p_lbl = NULL))
+  run_plot(plot_fnet(cex_lbl = NA, cex_p_lbl = 0))
+  run_plot(plot_fnet(cex_lbl = 0))
+  run_plot(plot_fnet(arr_c = NULL))
+  run_plot(plot_fnet(p_lbl = "", f_lbl = "", f_lbl_sep = ":\n"))
+  run_plot(plot_fnet(p_lbl = "null"))
+  run_plot(plot_fnet(p_lbl = NA, f_lbl = NA, f_lwd = 1))
+  run_plot(plot_fnet(area = "hr", scale = "f", mar_notes = TRUE))
+
+})
+
+
+test_that("plot_fnet() comments on invalid perspectives", {
+
+  pdf(NULL); on.exit(dev.off())
+
+  expect_message(plot_fnet(by = "xxdc"), "Invalid 1st perspective")
+  expect_message(plot_fnet(by = "cdxx"), "Invalid 2nd perspective")
+  expect_message(plot_fnet(by = "dcxx"), "Invalid 2nd perspective")
+  expect_message(plot_fnet(by = "acxx"), "Invalid 2nd perspective")
+
+})
+
+
 # ----------
 # eof.
