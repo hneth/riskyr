@@ -1,5 +1,5 @@
 ## plot_icons.R | riskyr
-## 2022 08 09
+## 2026 12 04
 ## plot_icons: Plot a variety of icon arrays.
 ## -----------------------------------------------
 
@@ -290,6 +290,26 @@ plot_icons <- function(prev = num$prev,             # probabilities
 
 ) {
 
+  ## (0) Validate arr_type BEFORE any plotting: ----------
+  ##     Normalize and check arr_type first, so that an invalid value errors
+  ##     cleanly WITHOUT opening a graphics device (which would start an
+  ##     Rplots.pdf file when no device is open, e.g., in non-interactive runs):
+
+  if ( !is.null(arr_type) && !is.na(arr_type) ) {
+    arr_type <- tolower(arr_type)  # express arr_type in lowercase
+  }
+  if ( arr_type == "def" || arr_type == "default" || is.null(arr_type) || is.na(arr_type) ) { arr_type <- "array" }  # default/null
+  if ( arr_type == "shuffled" || arr_type == "shuffle" ) { arr_type <- "shuffledarray" }
+  if ( arr_type == "scattered" ) { arr_type <- "scatter" }
+  if ( arr_type == "left" ) { arr_type <- "fillleft" }
+  if ( arr_type == "top" ) { arr_type <- "filltop" }
+  if ( arr_type == "equal" ) { arr_type <- "fillequal" }
+
+  if ( !(arr_type %in% c("array", "shuffledarray", "mosaic", "fillequal", "fillleft", "filltop", "scatter")) ) {
+    stop('Invalid "arr_type" argument in plot_icons. ')
+  }
+
+
   ## (1) Prepare parameters: ----------
 
   opar <- par(no.readonly = TRUE)  # all par settings that can be changed.
@@ -355,16 +375,7 @@ plot_icons <- function(prev = num$prev,             # probabilities
 
   ## Increase robustness by anticipating and correcting common entry errors: ------
 
-  ## 1. arr_type: ----
-  if ( !is.null(arr_type) && !is.na(arr_type) ) {
-    arr_type <- tolower(arr_type)  # express arr_type in lowercase
-  }
-  if ( arr_type == "def" || arr_type == "default" || is.null(arr_type) || is.na(arr_type) ) { arr_type <- "array" }  # default/null
-  if ( arr_type == "shuffled" || arr_type == "shuffle" ) { arr_type <- "shuffledarray" }
-  if ( arr_type == "scattered" ) { arr_type <- "scatter" }
-  if ( arr_type == "left" ) { arr_type <- "fillleft" }
-  if ( arr_type == "top" ) { arr_type <- "filltop" }
-  if ( arr_type == "equal" ) { arr_type <- "fillequal" }
+  ## 1. arr_type: (already normalized and validated above, before any plotting) ----
 
   ## 2. Colors / color palettes: ----
 
