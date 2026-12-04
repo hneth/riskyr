@@ -1,4 +1,4 @@
-# riskyr 0.6.0.9004
+# riskyr 0.6.0.9005
 
 ### A toolbox for rendering risk literacy more transparent
 

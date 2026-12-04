@@ -1,6 +1,6 @@
 # Changelog
 
-## riskyr 0.6.0.9004
+## riskyr 0.6.0.9005
 
 ![riskyr
 cube](https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png)
@@ -36,26 +36,40 @@ Changes since last release:
 
 ### Details
 
+- Fix minor bugs:
+  - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md)
+    and
+    [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md)
+    no longer fail when `f_lbl = NULL` (now hides frequency labels like
+    `f_lbl = NA`);  
+  - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md),
+    [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md),
+    [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
+    and
+    [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
+    no longer fail when `cex_lbl = NULL` or `0` (as the default
+    `cex_p_lbl` is now kept positive);  
+  - [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
+    and
+    [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
+    no longer fail when `by` has 3 characters (e.g., `"cdc"`): an
+    invalid 2nd perspective is replaced by a default.
+
+&nbsp;
+
 - Maintenance:
-  - Fix minor bugs:
-    - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md)
+  - Remove unreachable code:
+    - disabled key-point marking in
+      [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md)
       and
-      [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md)
-      no longer fail when `f_lbl = NULL` (now hides frequency labels
-      like `f_lbl = NA`);  
-    - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md),
       [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md),
-      [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
+    - polygon links in `plot_link()`, a duplicate `read_by()` in
+      `plot_prism.R`,
+    - unreachable branches in
+      [`is_extreme_prob_set()`](https://hneth.github.io/riskyr/dev/reference/is_extreme_prob_set.md),
       and
-      [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
-      no longer fail when `cex_lbl = NULL` or `0` (as the default
-      `cex_p_lbl` is now kept positive).
-    - [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
-      and
-      [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
-      no longer fail when `by` has 3 characters (e.g., `"cdc"`): an
-      invalid 2nd perspective is replaced by a default.
-  - Expand tests, boosting coverage to 90%;
+    - debugging code in `dec_2_base_alt()` and `plot_mar()`);
+  - Expand tests, boosting code coverage beyond 95%;
   - Update documentation.
 
 ------------------------------------------------------------------------
