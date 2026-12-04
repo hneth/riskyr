@@ -39,7 +39,7 @@ Changes since last release:
         - `plot_area()` and `plot_tab()` no longer fail when `f_lbl = NULL` (now hides frequency labels like `f_lbl = NA`);  
         - `plot_area()`, `plot_tab()`, `plot_prism()` and `plot_fnet()` no longer fail when `cex_lbl = NULL` or `0` (as the default `cex_p_lbl` is now kept positive). 
         - `plot_fnet()` and `plot_prism()` no longer fail when `by` has 3 characters (e.g., `"cdc"`): an invalid 2nd perspective is replaced by a default. 
-    - Expand tests, raising code coverage to around 90%; 
+    - Expand tests, boosting coverage to 90%; 
     - Update documentation.
 
 
