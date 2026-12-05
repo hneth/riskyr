@@ -69,7 +69,7 @@ Changes since last release:
       [`is_extreme_prob_set()`](https://hneth.github.io/riskyr/dev/reference/is_extreme_prob_set.md),
       and
     - debugging code in `dec_2_base_alt()` and `plot_mar()`);
-  - Expand tests, boosting code coverage beyond 95%;
+  - Improve tests, boosting code coverage beyond 95%;
   - Update documentation.
 
 ------------------------------------------------------------------------
@@ -588,4 +588,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-12-04.\]
+\[`NEWS.md` updated on 2026-12-05.\]
