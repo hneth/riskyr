@@ -47,7 +47,7 @@ Changes since last release:
         - polygon links in `plot_link()`, a duplicate `read_by()` in `plot_prism.R`, 
         - unreachable branches in `is_extreme_prob_set()`, and 
         - debugging code in `dec_2_base_alt()` and `plot_mar()`); 
-    - Expand tests, boosting code coverage beyond 95%;
+    - Improve tests, boosting code coverage beyond 95%;
     - Update documentation.
 
 
@@ -431,6 +431,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-04.]
+[`NEWS.md` updated on 2026-12-05.]
 
 <!-- eof -->
