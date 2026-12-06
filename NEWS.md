@@ -25,9 +25,11 @@ Changes since last release:
 
 ## Minor changes
 
-- Add `flip_matrix()` to rearrange a 2x2 matrix (transpose and/or swap rows/columns), e.g., to bring a differently sorted matrix into the layout expected by `riskyr()`. 
+- Add `flip_matrix()` to rearrange a 2x2 matrix (transpose and/or swap rows/columns), 
+e.g., to bring a differently sorted matrix into the layout expected by `riskyr()`. 
 
-- Add `pal_out` as an outcome-based color scheme for scenarios in which the top row of a 2x2 matrix represents positive outcomes (i.e., the diagonal no longer represents accuracy).
+- Add `pal_out` as an outcome-based color scheme for scenarios 
+in which the diagonal of a 2x2 matrix does not represent accuracy 
 
 
 <!-- Micro/details: --> 
