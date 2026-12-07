@@ -1,5 +1,5 @@
 
-# riskyr 0.6.0.9005
+# riskyr 0.6.0.9006
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
@@ -49,7 +49,7 @@ in which the diagonal of a 2x2 matrix does not represent accuracy
         - polygon links in `plot_link()`, a duplicate `read_by()` in `plot_prism.R`, 
         - unreachable branches in `is_extreme_prob_set()`, and 
         - debugging code in `dec_2_base_alt()` and `plot_mar()`); 
-    - Improve tests, boosting code coverage beyond 95%;
+    - Improve tests to code coverage beyond 90%;
     - Update documentation.
 
 
@@ -433,6 +433,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-05.]
+[`NEWS.md` updated on 2026-12-06.]
 
 <!-- eof -->
