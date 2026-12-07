@@ -1,6 +1,6 @@
 # Changelog
 
-## riskyr 0.6.0.9005
+## riskyr 0.6.0.9006
 
 ![riskyr
 cube](https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png)
@@ -31,8 +31,7 @@ Changes since last release:
   [`riskyr()`](https://hneth.github.io/riskyr/dev/reference/riskyr.md).
 
 - Add `pal_out` as an outcome-based color scheme for scenarios in which
-  the top row of a 2x2 matrix represents positive outcomes (i.e., the
-  diagonal no longer represents accuracy).
+  the diagonal of a 2x2 matrix does not represent accuracy
 
 ### Details
 
@@ -69,7 +68,7 @@ Changes since last release:
       [`is_extreme_prob_set()`](https://hneth.github.io/riskyr/dev/reference/is_extreme_prob_set.md),
       and
     - debugging code in `dec_2_base_alt()` and `plot_mar()`);
-  - Improve tests, boosting code coverage beyond 95%;
+  - Improve tests to code coverage beyond 90%;
   - Update documentation.
 
 ------------------------------------------------------------------------
@@ -588,4 +587,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-12-05.\]
+\[`NEWS.md` updated on 2026-12-06.\]
