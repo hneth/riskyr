@@ -1,6 +1,6 @@
 # Rearrange a 2x2 matrix by transposing or swapping rows/columns.
 
-`flip_matrix` rearranges a 2x2 matrix (or table) `mx` by (optionally)
+`flip_matrix` reshapes a 2x2 matrix (or table) `mx` by (optionally)
 transposing its dimensions and/or swapping (i.e., reversing the order
 of) its rows and/or its columns.
 
@@ -37,15 +37,16 @@ A rearranged 2x2 matrix or table (preserving dimension names).
 
 ## Details
 
-`flip_matrix` is a helper for getting a 2x2 contingency table into the
-layout expected by
+`flip_matrix` is a helper for reshaping a 2x2 contingency table into the
+standard layout expected by
 [`riskyr`](https://hneth.github.io/riskyr/dev/reference/riskyr.md) when
-creating a scenario from a matrix: columns as condition (with the `TRUE`
-condition on the left) and rows as decision (with the positive decision
-on top).
+creating a scenario from a matrix. Layout convention: (a) columns as the
+condition (or independent variable *IV*, with the `TRUE` condition on
+the left) and (b) rows as the decision/outcome (or dependent variable
+*DV*, with the positive decision/outcome on top).
 
-Operations are applied in the following order: `transpose`, then
-`swap_rows`, then `swap_cols`.
+Operations are applied in the following order: 1. `transpose`, then 2.
+`swap_cols`, then 3. `swap_rows`.
 
 ## See also
 
@@ -61,24 +62,3 @@ Other utility functions:
 [`print.box()`](https://hneth.github.io/riskyr/dev/reference/print.box.md)
 
 ## Examples
-
-``` r
-mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
-                      dimnames = list(dec = c("pos", "neg"),
-                                      cond = c("true", "false"))))
-flip_matrix(mx, transpose = TRUE)  # swap dimensions (x / y)
-#>        dec
-#> cond    pos neg
-#>   true    1   2
-#>   false   3   4
-flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
-#>      cond
-#> dec   true false
-#>   neg    2     4
-#>   pos    1     3
-flip_matrix(mx, swap_cols = TRUE)  # swap columns (vertical)
-#>      cond
-#> dec   false true
-#>   pos     3    1
-#>   neg     4    2
-```

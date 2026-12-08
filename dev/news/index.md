@@ -16,9 +16,9 @@ Changes since last release:
   [`riskyr()`](https://hneth.github.io/riskyr/dev/reference/riskyr.md)
   to create a scenario from a 2x2 matrix or table (via a new `mx`
   argument):
-  - its *columns* are interpreted as the *condition* (`TRUE` on the
-    left) and its *rows* as the *decision* or *outcome* (positive on
-    top);  
+  - default layout convention: its *columns* are interpreted as the
+    *condition* (IV, with `TRUE` on the left) and its *rows* as the
+    *decision* or *outcome* (DV, with positive on top);  
   - its dimension names and row/column labels are used as the dimension
     and category labels (unless overridden by explicit label arguments).
 
@@ -26,28 +26,30 @@ Changes since last release:
 
 - Add
   [`flip_matrix()`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md)
-  to rearrange a 2x2 matrix (transpose and/or swap rows/columns), e.g.,
-  to bring a differently sorted matrix into the layout expected by
-  [`riskyr()`](https://hneth.github.io/riskyr/dev/reference/riskyr.md).
+  to rearrange a 2x2 matrix (transpose and/or swap columns/rows), to
+  reshape a differently sorted matrix into the default layout expected
+  by
+  [`riskyr()`](https://hneth.github.io/riskyr/dev/reference/riskyr.md)
+  (i.e., condition/IV as columns, decision/outcome/DV as rows).
 
-- Add `pal_out` as an outcome-based color scheme for scenarios in which
+- Add `pal_out` as an outcome-based color vector for scenarios in which
   the diagonal of a 2x2 matrix does not represent accuracy
 
 ### Details
 
-- Fix minor bugs:
+- Fix bugs:
   - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md)
     and
     [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md)
     no longer fail when `f_lbl = NULL` (now hides frequency labels like
-    `f_lbl = NA`);  
+    `f_lbl = NA`);
   - [`plot_area()`](https://hneth.github.io/riskyr/dev/reference/plot_area.md),
     [`plot_tab()`](https://hneth.github.io/riskyr/dev/reference/plot_tab.md),
     [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
     and
     [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
     no longer fail when `cex_lbl = NULL` or `0` (as the default
-    `cex_p_lbl` is now kept positive);  
+    `cex_p_lbl` is now kept positive);
   - [`plot_fnet()`](https://hneth.github.io/riskyr/dev/reference/plot_fnet.md)
     and
     [`plot_prism()`](https://hneth.github.io/riskyr/dev/reference/plot_prism.md)
@@ -587,4 +589,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-12-06.\]
+\[`NEWS.md` updated on 2026-12-08.\]

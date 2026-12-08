@@ -221,22 +221,26 @@ A suitable value of <code><a href="N.html">N</a></code> is computed, if not prov
 
 <dt id="arg-cr">cr<a class="anchor" aria-label="anchor" href="#arg-cr"></a></dt>
 <dd><p>The number of correct rejections <code><a href="cr.html">cr</a></code> (or true negatives).</p>
-<p>A 2x2 matrix or table:</p></dd>
+<p>A 2x2 matrix or table (in standard shape):</p></dd>
 
 
 <dt id="arg-mx">mx<a class="anchor" aria-label="anchor" href="#arg-mx"></a></dt>
 <dd><p>A 2x2 matrix or table (as an alternative to the 4 essential
 frequencies) from which to create a scenario.
-The expected layout uses <em>columns as condition</em> (with the
-<code>TRUE</code> condition on the <em>left</em> and the <code>FALSE</code> condition
-on the <em>right</em>) and <em>rows as decision</em> (with the positive
-decision on <em>top</em> and the negative decision on the <em>bottom</em>),
-so that <code>hi = mx[1, 1]</code>, <code>fa = mx[1, 2]</code>,
+Layout convention: The expected shape of a 2x2 matrix uses
+(a) <em>columns as condition</em> (or independent variable <em>IV</em>, with
+the <code>TRUE</code> condition on the <em>left</em> and
+the <code>FALSE</code> condition on the <em>right</em>) and
+(b) <em>rows as decision</em> (or dependent variable <em>DV</em>, with
+the positive decision on <em>top</em> and
+the negative decision on the <em>bottom</em>).
+This convention yields the default layout <code>hi = mx[1, 1]</code>, <code>fa = mx[1, 2]</code>,
 <code>mi = mx[2, 1]</code>, and <code>cr = mx[2, 2]</code>.
 When <code>mx</code> provides dimension names and row/column labels, these are
 used as dimension and category labels (unless a corresponding label
 argument is also provided, which then takes precedence).
-Use <code><a href="flip_matrix.html">flip_matrix</a></code> to rearrange a differently sorted matrix.
+Use <code><a href="flip_matrix.html">flip_matrix</a></code> to rearrange a differently sorted matrix
+into the expected shape.
 Default: <code>mx = NA</code>.</p>
 <p>Details and source information:</p></dd>
 

@@ -211,22 +211,25 @@ numeric information).
   [`cr`](https://hneth.github.io/riskyr/dev/reference/cr.md) (or true
   negatives).
 
-  A 2x2 matrix or table:
+  A 2x2 matrix or table (in standard shape):
 
 - mx:
 
   A 2x2 matrix or table (as an alternative to the 4 essential
-  frequencies) from which to create a scenario. The expected layout uses
-  *columns as condition* (with the `TRUE` condition on the *left* and
-  the `FALSE` condition on the *right*) and *rows as decision* (with the
-  positive decision on *top* and the negative decision on the *bottom*),
-  so that `hi = mx[1, 1]`, `fa = mx[1, 2]`, `mi = mx[2, 1]`, and
+  frequencies) from which to create a scenario. Layout convention: The
+  expected shape of a 2x2 matrix uses (a) *columns as condition* (or
+  independent variable *IV*, with the `TRUE` condition on the *left* and
+  the `FALSE` condition on the *right*) and (b) *rows as decision* (or
+  dependent variable *DV*, with the positive decision on *top* and the
+  negative decision on the *bottom*). This convention yields the default
+  layout `hi = mx[1, 1]`, `fa = mx[1, 2]`, `mi = mx[2, 1]`, and
   `cr = mx[2, 2]`. When `mx` provides dimension names and row/column
   labels, these are used as dimension and category labels (unless a
   corresponding label argument is also provided, which then takes
   precedence). Use
   [`flip_matrix`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md)
-  to rearrange a differently sorted matrix. Default: `mx = NA`.
+  to rearrange a differently sorted matrix into the expected shape.
+  Default: `mx = NA`.
 
   Details and source information:
 
