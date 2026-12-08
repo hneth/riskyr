@@ -117,10 +117,10 @@
 #' @param fa The number of false alarms \code{\link{fa}} (or false positives).
 #' @param cr The number of correct rejections \code{\link{cr}} (or true negatives).
 #'
-#' A 2x2 matrix or table (in standard shape):
+#' A binary contingency matrix or table (in standard shape):
 #'
-#' @param mx A 2x2 matrix or table (as an alternative to the 4 essential
-#' frequencies) from which to create a scenario.
+#' @param mx A 2x2 matrix or binary contingency table,
+#' as an alternative to the 4 essential frequencies.
 #' Layout convention: The expected shape of a 2x2 matrix uses
 #' (a) \emph{columns as condition} (or independent variable \emph{IV}, with
 #' the \code{TRUE} condition on the \emph{left} and
@@ -205,12 +205,12 @@
 #'
 #' # Defining a scenario from a 2x2 matrix or table: -----
 #' # (columns = condition: TRUE left, FALSE right; rows = decision/outcome: pos top, neg bottom)
-#' mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
-#' mx <- flip_matrix(mx, swap_rows = TRUE, swap_cols = TRUE)  # swap rows and columns
-#' ti <- riskyr(scen_lbl = "Titanic survival", mx = mx)       # dim/category labels from mx
-#' # summary(ti)
+#' mt <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
+#' mt <- flip_matrix(mt, swap_rows = TRUE, swap_cols = TRUE)  # reshape into default layout
+#' ts <- riskyr(scen_lbl = "Titanic survival", mx = mt)       # use dim/category labels of mx
+#' # summary(ts)
 #' # Plot (using pal_out, as diagonal no longer depicts accuracy):
-#' plot(ti, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
+#' plot(ts, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
 #'
 #' # A plain 2x2 matrix (default labels):
 #' sx <- riskyr(mx = matrix(c(9, 10, 1, 80), nrow = 2, byrow = TRUE))         # row-wise
@@ -268,7 +268,7 @@ riskyr <- function(#
   N = NA,  # WAS: freq$N,
   hi = NA, mi = NA,
   fa = NA, cr = NA,
-  # (5b) A 2x2 matrix or table (alternative to the 4 essential frequencies):
+  # (5b) A 2x2 matrix or table (in default layout):
   mx = NA,
   # (6) Scenario details:
   scen_lng = txt$scen_lng,
