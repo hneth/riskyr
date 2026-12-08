@@ -6,18 +6,17 @@
 
 This is the development version of **riskyr** available at <https://github.com/hneth/riskyr/>. 
 
-<!-- **riskyr 0.6.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. --> 
-<!-- This version adds some functionality, but mostly improves robustness and reduces redundancy. --> 
+<!-- **riskyr 0.7.0** MAY BE/was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2027-01-xx. --> 
+<!-- This version adds some functionality (support for 2x2 matrix inputs), fixes some bugs, and improves robustness. --> 
 
 Changes since last release:  
-
 
 <!-- Major: --> 
 
 ## Major changes
 
 - Allow `riskyr()` to create a scenario from a 2x2 matrix or table (via a new `mx` argument): 
-    - its _columns_ are interpreted as the _condition_ (`TRUE` on the left) and its _rows_ as the _decision_ or _outcome_ (positive on top);  
+    - default layout convention: its _columns_ are interpreted as the _condition_ (IV, with `TRUE` on the left) and its _rows_ as the _decision_ or _outcome_ (DV, with positive on top);  
     - its dimension names and row/column labels are used as the dimension and category labels (unless overridden by explicit label arguments). 
 
 
@@ -25,21 +24,23 @@ Changes since last release:
 
 ## Minor changes
 
-- Add `flip_matrix()` to rearrange a 2x2 matrix (transpose and/or swap rows/columns), 
-e.g., to bring a differently sorted matrix into the layout expected by `riskyr()`. 
+- Add `flip_matrix()` to rearrange a 2x2 matrix (transpose and/or swap columns/rows), 
+to reshape a differently sorted matrix into the default layout expected by `riskyr()` (i.e., condition/IV as columns, decision/outcome/DV as rows). 
 
-- Add `pal_out` as an outcome-based color scheme for scenarios 
-in which the diagonal of a 2x2 matrix does not represent accuracy 
+- Add `pal_out` as an outcome-based color vector for scenarios in which the diagonal of a 2x2 matrix does not represent accuracy 
 
 
 <!-- Micro/details: --> 
 
 ## Details
 
-- Fix minor bugs:
-    - `plot_area()` and `plot_tab()` no longer fail when `f_lbl = NULL` (now hides frequency labels like `f_lbl = NA`);  
-    - `plot_area()`, `plot_tab()`, `plot_prism()` and `plot_fnet()` no longer fail when `cex_lbl = NULL` or `0` (as the default `cex_p_lbl` is now kept positive);  
+<!-- Fix bugs: --> 
+
+- Fix bugs:
+    - `plot_area()` and `plot_tab()` no longer fail when `f_lbl = NULL` (now hides frequency labels like `f_lbl = NA`); 
+    - `plot_area()`, `plot_tab()`, `plot_prism()` and `plot_fnet()` no longer fail when `cex_lbl = NULL` or `0` (as the default `cex_p_lbl` is now kept positive); 
     - `plot_fnet()` and `plot_prism()` no longer fail when `by` has 3 characters (e.g., `"cdc"`): an invalid 2nd perspective is replaced by a default. 
+
 
 <!-- Package maintenance: --> 
 
@@ -433,6 +434,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-06.]
+[`NEWS.md` updated on 2026-12-08.]
 
 <!-- eof -->
