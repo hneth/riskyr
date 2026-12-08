@@ -39,7 +39,7 @@ Operations are applied in the following order:
 1. \code{transpose}, then 2. \code{swap_cols}, then 3. \code{swap_rows}.
 }
 \examples{
-A 2x2 matrix (in standard layout):
+# A 2x2 matrix (in standard layout):
 mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
                       dimnames = list(dec = c("pos", "neg"),
                                       cond = c("true", "false"))))
