@@ -62,3 +62,25 @@ Other utility functions:
 [`print.box()`](https://hneth.github.io/riskyr/dev/reference/print.box.md)
 
 ## Examples
+
+``` r
+# A 2x2 matrix (in standard layout):
+mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
+                      dimnames = list(dec = c("pos", "neg"),
+                                      cond = c("true", "false"))))
+flip_matrix(mx, transpose = TRUE)  # transpose dimensions (x/y)
+#>        dec
+#> cond    pos neg
+#>   true    1   2
+#>   false   3   4
+flip_matrix(mx, swap_cols = TRUE)  # swap columns (vertical)
+#>      cond
+#> dec   false true
+#>   pos     3    1
+#>   neg     4    2
+flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
+#>      cond
+#> dec   true false
+#>   neg    2     4
+#>   pos    1     3
+```

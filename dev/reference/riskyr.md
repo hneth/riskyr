@@ -211,22 +211,21 @@ numeric information).
   [`cr`](https://hneth.github.io/riskyr/dev/reference/cr.md) (or true
   negatives).
 
-  A 2x2 matrix or table (in standard shape):
+  A binary contingency matrix or table (in standard shape):
 
 - mx:
 
-  A 2x2 matrix or table (as an alternative to the 4 essential
-  frequencies) from which to create a scenario. Layout convention: The
-  expected shape of a 2x2 matrix uses (a) *columns as condition* (or
-  independent variable *IV*, with the `TRUE` condition on the *left* and
-  the `FALSE` condition on the *right*) and (b) *rows as decision* (or
-  dependent variable *DV*, with the positive decision on *top* and the
-  negative decision on the *bottom*). This convention yields the default
-  layout `hi = mx[1, 1]`, `fa = mx[1, 2]`, `mi = mx[2, 1]`, and
-  `cr = mx[2, 2]`. When `mx` provides dimension names and row/column
-  labels, these are used as dimension and category labels (unless a
-  corresponding label argument is also provided, which then takes
-  precedence). Use
+  A 2x2 matrix or binary contingency table, as an alternative to the 4
+  essential frequencies. Layout convention: The expected shape of a 2x2
+  matrix uses (a) *columns as condition* (or independent variable *IV*,
+  with the `TRUE` condition on the *left* and the `FALSE` condition on
+  the *right*) and (b) *rows as decision* (or dependent variable *DV*,
+  with the positive decision on *top* and the negative decision on the
+  *bottom*). This convention yields the default layout `hi = mx[1, 1]`,
+  `fa = mx[1, 2]`, `mi = mx[2, 1]`, and `cr = mx[2, 2]`. When `mx`
+  provides dimension names and row/column labels, these are used as
+  dimension and category labels (unless a corresponding label argument
+  is also provided, which then takes precedence). Use
   [`flip_matrix`](https://hneth.github.io/riskyr/dev/reference/flip_matrix.md)
   to rearrange a differently sorted matrix into the expected shape.
   Default: `mx = NA`.
@@ -460,12 +459,12 @@ all.equal(s1, s3)  # verify as TRUE
 
 # Defining a scenario from a 2x2 matrix or table: -----
 # (columns = condition: TRUE left, FALSE right; rows = decision/outcome: pos top, neg bottom)
-mx <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
-mx <- flip_matrix(mx, swap_rows = TRUE, swap_cols = TRUE)  # swap rows and columns
-ti <- riskyr(scen_lbl = "Titanic survival", mx = mx)       # dim/category labels from mx
-# summary(ti)
+mt <- base::margin.table(datasets::Titanic, c(4, 2))  # a 2x2 table
+mt <- flip_matrix(mt, swap_rows = TRUE, swap_cols = TRUE)  # reshape into default layout
+ts <- riskyr(scen_lbl = "Titanic survival", mx = mt)       # use dim/category labels of mx
+# summary(ts)
 # Plot (using pal_out, as diagonal no longer depicts accuracy):
-plot(ti, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
+plot(ts, type = "prism", col_pal = pal_out, f_lbl = "namnum", p_lbl = "num")
 
 
 # A plain 2x2 matrix (default labels):
