@@ -1,5 +1,5 @@
 ## comp_util.R | riskyr
-## 2026 12 04
+## 2026 12 08
 ## Generic utility functions:
 ## -----------------------------------------------
 
@@ -1439,20 +1439,22 @@ is_matrix <- function(mx){
 
 
 
-# flip_matrix: Rearrange a 2x2 matrix (transpose and/or swap rows/columns): ------
+# flip_matrix: Rearrange/reshape a 2x2 matrix (transpose and/or swap rows/columns): ------
 
 
 #' Rearrange a 2x2 matrix by transposing or swapping rows/columns.
 #'
-#' \code{flip_matrix} rearranges a 2x2 matrix (or table) \code{mx}
+#' \code{flip_matrix} reshapes a 2x2 matrix (or table) \code{mx}
 #' by (optionally) transposing its dimensions and/or swapping (i.e.,
 #' reversing the order of) its rows and/or its columns.
 #'
 #' \code{flip_matrix} is a helper for getting a 2x2 contingency table
 #' into the layout expected by \code{\link{riskyr}} when creating a
-#' scenario from a matrix: columns as condition (with the \code{TRUE}
-#' condition on the left) and rows as decision (with the positive
-#' decision on top).
+#' scenario from a matrix:
+#' Columns as the condition (or independent variable \emph{IV},
+#' with the \code{TRUE} condition on the left) and
+#' rows as the decision/outcome (or dependent variable \emph{DV},
+#' with the positive decision/outcome on top).
 #'
 #' Operations are applied in the following order:
 #' \code{transpose}, then \code{swap_rows}, then \code{swap_cols}.
@@ -1474,7 +1476,7 @@ is_matrix <- function(mx){
 #' mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
 #'                       dimnames = list(dec = c("pos", "neg"),
 #'                                       cond = c("true", "false"))))
-#' flip_matrix(mx, transpose = TRUE)  # swap dimensions (x / y)
+#' flip_matrix(mx, transpose = TRUE)  # transpose dimensions (x/y)
 #' flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
 #' flip_matrix(mx, swap_cols = TRUE)  # swap columns (vertical)
 #'
@@ -1528,9 +1530,9 @@ flip_matrix <- function(mx, transpose = FALSE, swap_rows = FALSE, swap_cols = FA
 } # flip_matrix().
 
 ## Check:
-# mx <- base::margin.table(Titanic, c(4, 2))
-# flip_matrix(mx, transpose = TRUE)
-# flip_matrix(mx, swap_rows = TRUE, swap_cols = TRUE)
+# (mt <- base::margin.table(Titanic, c(4, 2)))
+# flip_matrix(mt, swap_rows = TRUE, swap_cols = TRUE)  # well-formatted version
+# flip_matrix(mt, transpose = TRUE)  # ill-formatted version: IV as rows, DV as cols
 
 
 

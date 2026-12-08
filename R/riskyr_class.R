@@ -1,5 +1,5 @@
 ## riskyr_class.R | riskyr
-## 2026 12 03
+## 2026 12 08
 ## Define riskyr class and corresponding methods
 ## -----------------------------------------------
 
@@ -117,20 +117,24 @@
 #' @param fa The number of false alarms \code{\link{fa}} (or false positives).
 #' @param cr The number of correct rejections \code{\link{cr}} (or true negatives).
 #'
-#' A 2x2 matrix or table:
+#' A 2x2 matrix or table (in standard shape):
 #'
 #' @param mx A 2x2 matrix or table (as an alternative to the 4 essential
 #' frequencies) from which to create a scenario.
-#' The expected layout uses \emph{columns as condition} (with the
-#' \code{TRUE} condition on the \emph{left} and the \code{FALSE} condition
-#' on the \emph{right}) and \emph{rows as decision} (with the positive
-#' decision on \emph{top} and the negative decision on the \emph{bottom}),
-#' so that \code{hi = mx[1, 1]}, \code{fa = mx[1, 2]},
+#' Layout convention: The expected shape of a 2x2 matrix uses
+#' (a) \emph{columns as condition} (or independent variable \emph{IV}, with
+#' the \code{TRUE} condition on the \emph{left} and
+#' the \code{FALSE} condition on the \emph{right}) and
+#' (b) \emph{rows as decision} (or dependent variable \emph{DV}, with
+#' the positive decision on \emph{top} and
+#' the negative decision on the \emph{bottom}).
+#' This convention yields the default layout \code{hi = mx[1, 1]}, \code{fa = mx[1, 2]},
 #' \code{mi = mx[2, 1]}, and \code{cr = mx[2, 2]}.
 #' When \code{mx} provides dimension names and row/column labels, these are
 #' used as dimension and category labels (unless a corresponding label
 #' argument is also provided, which then takes precedence).
-#' Use \code{\link{flip_matrix}} to rearrange a differently sorted matrix.
+#' Use \code{\link{flip_matrix}} to rearrange a differently sorted matrix
+#' into the expected shape.
 #' Default: \code{mx = NA}.
 #'
 #' Details and source information:
