@@ -1448,16 +1448,16 @@ is_matrix <- function(mx){
 #' by (optionally) transposing its dimensions and/or swapping (i.e.,
 #' reversing the order of) its rows and/or its columns.
 #'
-#' \code{flip_matrix} is a helper for getting a 2x2 contingency table
-#' into the layout expected by \code{\link{riskyr}} when creating a
-#' scenario from a matrix:
-#' Columns as the condition (or independent variable \emph{IV},
+#' \code{flip_matrix} is a helper for reshaping a 2x2 contingency table
+#' into the standard layout expected by \code{\link{riskyr}} when creating a
+#' scenario from a matrix. Layout convention:
+#' (a) columns as the condition (or independent variable \emph{IV},
 #' with the \code{TRUE} condition on the left) and
-#' rows as the decision/outcome (or dependent variable \emph{DV},
+#' (b) rows as the decision/outcome (or dependent variable \emph{DV},
 #' with the positive decision/outcome on top).
 #'
 #' Operations are applied in the following order:
-#' \code{transpose}, then \code{swap_rows}, then \code{swap_cols}.
+#' 1. \code{transpose}, then 2. \code{swap_cols}, then 3. \code{swap_rows}.
 #'
 #' @param mx A 2x2 matrix or table.
 #'
@@ -1473,12 +1473,13 @@ is_matrix <- function(mx){
 #' @return A rearranged 2x2 matrix or table (preserving dimension names).
 #'
 #' @examples
+#' A 2x2 matrix (in standard layout):
 #' mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
 #'                       dimnames = list(dec = c("pos", "neg"),
 #'                                       cond = c("true", "false"))))
 #' flip_matrix(mx, transpose = TRUE)  # transpose dimensions (x/y)
-#' flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
 #' flip_matrix(mx, swap_cols = TRUE)  # swap columns (vertical)
+#' flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
 #'
 #' @family utility functions
 #'
@@ -1510,20 +1511,19 @@ flip_matrix <- function(mx, transpose = FALSE, swap_rows = FALSE, swap_cols = FA
 
   }
 
-  ## (2) Swap (reverse) the 2 rows:
-  if (swap_rows) {
-
-    mx <- mx[2:1, , drop = FALSE]
-
-  }
-
-  ## (3) Swap (reverse) the 2 columns:
+  ## (2) Swap (reverse) the 2 columns (condition/IV):
   if (swap_cols) {
 
     mx <- mx[ , 2:1, drop = FALSE]
 
   }
 
+  ## (3) Swap (reverse) the 2 rows (decision/outcome/DV):
+  if (swap_rows) {
+
+    mx <- mx[2:1, , drop = FALSE]
+
+  }
 
   return(mx)
 
