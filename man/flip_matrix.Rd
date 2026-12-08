@@ -22,27 +22,30 @@ Default: \code{swap_cols = FALSE}.}
 A rearranged 2x2 matrix or table (preserving dimension names).
 }
 \description{
-\code{flip_matrix} rearranges a 2x2 matrix (or table) \code{mx}
+\code{flip_matrix} reshapes a 2x2 matrix (or table) \code{mx}
 by (optionally) transposing its dimensions and/or swapping (i.e.,
 reversing the order of) its rows and/or its columns.
 }
 \details{
-\code{flip_matrix} is a helper for getting a 2x2 contingency table
-into the layout expected by \code{\link{riskyr}} when creating a
-scenario from a matrix: columns as condition (with the \code{TRUE}
-condition on the left) and rows as decision (with the positive
-decision on top).
+\code{flip_matrix} is a helper for reshaping a 2x2 contingency table
+into the standard layout expected by \code{\link{riskyr}} when creating a
+scenario from a matrix. Layout convention:
+(a) columns as the condition (or independent variable \emph{IV},
+with the \code{TRUE} condition on the left) and
+(b) rows as the decision/outcome (or dependent variable \emph{DV},
+with the positive decision/outcome on top).
 
 Operations are applied in the following order:
-\code{transpose}, then \code{swap_rows}, then \code{swap_cols}.
+1. \code{transpose}, then 2. \code{swap_cols}, then 3. \code{swap_rows}.
 }
 \examples{
+A 2x2 matrix (in standard layout):
 mx <- as.table(matrix(1:4, nrow = 2, byrow = FALSE,  # column-wise
                       dimnames = list(dec = c("pos", "neg"),
                                       cond = c("true", "false"))))
-flip_matrix(mx, transpose = TRUE)  # swap dimensions (x / y)
-flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
+flip_matrix(mx, transpose = TRUE)  # transpose dimensions (x/y)
 flip_matrix(mx, swap_cols = TRUE)  # swap columns (vertical)
+flip_matrix(mx, swap_rows = TRUE)  # swap rows  (horizontal)
 
 }
 \seealso{
