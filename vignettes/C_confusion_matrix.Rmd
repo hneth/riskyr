@@ -27,9 +27,9 @@ library("riskyr")
 
 Behold the aptly named "confusion matrix":
 
-|              | Condition |         |          |          |            
-| ----------:  |:--------:|:--------:|:--------:|:--------:|              
-| **Decision** | present (`TRUE`):    | absent (`FALSE`):     |     Sum:  |  (b) by decision: |  
+|               | Condition/Truth |     |      |          |            
+| ------------: |:--------:|:--------:|:--------:|:--------:|              
+| **Decision/Outcome**   | present (`TRUE`):    | absent (`FALSE`):     |     Sum:  |  (b) by decision: |  
 | positive ('`TRUE`'):   | `hi`         | `fa`         | `dec_pos` | `PPV` = `hi`/`dec_pos` |
 | negative ('`FALSE`'):  | `mi`         | `cr`         | `dec_neg` | `NPV` = `cr`/`dec_neg` |
 |      Sum:    | `cond_true`  | `cond_false` |       `N` |         `prev` =  `cond_true`/`N`     |
@@ -39,18 +39,19 @@ Most people, including medical experts and social scientists, struggle to unders
 This is no surprise when considering explanations like the corresponding article on [Wikipedia](https://en.wikipedia.org/wiki/Confusion_matrix), which squeezes more than a dozen metrics out of four essential frequencies (`hi`, `mi`, `fa`, and `cr`). 
 While each particular metric is quite simple, their abundance and inter-dependence can be overwhelming.
 
-Fortunately, the key representational structure can also be understood as a 2x2 matrix (aka. 2-by-2 contingency table), which is actually quite simple, and rather straightforward in its implications. In the following, we identify the most important aspects and some key measures that a risk-literate person should know (see [Neth et al., 2021](https://doi.org/10.3389/fpsyg.2020.567817), for a more detailed account). 
+Fortunately, the key representational structure can also be understood as a 2x2 matrix (aka. 2-by-2 contingency table), which is actually quite simple, and rather straightforward in its implications. 
+In the following, we identify the most important aspects and some key measures that a risk-literate person should know (see [Neth et al., 2021](https://doi.org/10.3389/fpsyg.2020.567817), for a more detailed account). 
 
 <!-- 
 
 ## Terminology
 
-|              | 'cols' |          |       |          |            
-| ----------:  |:--------:|:--------:|:--------:|:--------:|              
+|               | 'cols' |          |       |          |            
+| ------------: |:--------:|:--------:|:--------:|:--------:|              
 | `rows` | left (`TRUE`):      | right (`FALSE`):     |     Sum:  |  (b) by decision: |  
-| top (`TRUE`):   | `tl`         | `tr`         | `t` | `ptl` = `tl`/`t`  `ptr` = `tr`/`t` |
+| top (`TRUE`): | `tl`         | `tr`         | `t` | `ptl` = `tl`/`t`  `ptr` = `tr`/`t` |
 | bottom (`FALSE`):  | `bl`       | `br`      | `b` | `NPV` = `cr`/`dec_neg` |
-|      Sum:    | `l`  | `r` |       `N` |         `pl` =  `nl`/`N`     |
+|      Sum:     | `l`  | `r` |       `N` |         `pl` =  `nl`/`N`     |
 | (a) by condition  | `ptl` = `tl`/`l` `pbl` = `bl`/`l`   | `spec` = `cr`/`cond_false` | `pt` = `nt`/`N` |  `acc` = `dec_cor`/`N` = (`hi`+`cr`)/`N` |
 
 -->
@@ -59,11 +60,11 @@ Fortunately, the key representational structure can also be understood as a 2x2 
 
 Condensed to its core, the 2x2 matrix cross-tabulates (or "confuses") two binary dimensions and classifies each individual case into one of four possible categories that result from combining the two binary variables (e.g., the condition and decision of each case) with each other. This sounds more complicated than it is: 
 
-|              | Condition | |
-| ------:      |:----:|:----:|      
-| **Decision** | present (`TRUE`): | absent (`FALSE`): | 
-| positive ('`TRUE`'):   |  `hi`   |  `fa`    |
-| negative ('`FALSE`'):  |  `mi`   |  `cr`    | 
+|              | Condition/Truth | |
+| ----------:  |:------:|:------:|      
+| **Decision/Outcome**  | present (`TRUE`): | absent (`FALSE`): | 
+| positive ('`TRUE`'):  |  `hi`   |  `fa`   |
+| negative ('`FALSE`'): |  `mi`   |  `cr`   | 
 
 
 Fortunately, this table is not so confusing any more: 
@@ -110,9 +111,9 @@ $$
 
 To reflect these two perspectives in the confusion matrix, we only need to add the sums of columns (i.e., by condition) and rows (by decision):
 
-|              | Condition |          |      |     
-| ------:      |:----:|:----:|:------:|:----:|              
-| **Decision** | present (`TRUE`): | absent (`FALSE`): |   Sum:  |   
+|                  | Condition/Truth |          |      |     
+| ----------:      |:------:|:------:|:--------:|:----:|              
+| **Decision/Outcome** | present (`TRUE`): | absent (`FALSE`): |   Sum:  |   
 | positive (`TRUE`):   | `hi`         | `fa`         | `dec_pos` | 
 | negative (`FALSE`):  | `mi`         | `cr`         | `dec_neg` | 
 |      Sum:            | `cond_true`  | `cond_false` |       `N` |
@@ -161,14 +162,19 @@ plot_tab(prev = .05, sens = .75, spec = .66, N = 1000,
 ### Accuracy as a third perspective
 
 A third way of grouping the four essential frequencies results from asking the question: 
-Which of the four essential frequencies are _correct_ decisions and which are _erroneous_ decisions? Crucially, this question about decision _accuracy_ can neither be answered by only considering each individual's condition (i.e., the columns of the matrix), nor can it be answered by only considering each individual's decision (i.e., the rows of the matrix). Instead, answering the question about accuracy requires that the other dimensions have been determined and then considering the _correspondence_ between condition and decision. Checking the correspondence between rows and columns for the four essential frequencies yields an important insight: The confusion matrix contains _two_ types of correct decisions and _two_ types of errors:
+Which of the four essential frequencies are _correct_ decisions and which are _erroneous_ decisions? 
+Crucially, this question about decision _accuracy_ can neither be answered by only considering each individual's condition (i.e., the columns of the matrix), nor can it be answered by only considering each individual's decision (i.e., the rows of the matrix). 
+Instead, answering the question about accuracy requires that the other dimensions have been determined and then considering the _correspondence_ between condition and decision. 
+Checking the _correspondence_ between rows and columns for the four essential frequencies yields an important insight: 
+The confusion matrix contains _two_ types of correct decisions and _two_ types of errors:
 
 - A decision is _correct_, when it corresponds to the condition. This is the case for two cells in (or the "\" diagonal of) the confusion matrix:
 
     - `hi`: condition present (`TRUE`) & decision positive (`TRUE`)
     - `cr`: condition absent (`FALSE`) & decision negative (`FALSE`) 
     
-- A decision is _incorrect_ or _erroneous_, when it does not correspond to the condition. This also is the case for two cells in (or the "/" diagonal of) the confusion matrix:
+- A decision is _incorrect_ or _erroneous_, when it does not correspond to the condition. 
+This also is the case for two cells in (or the "/" diagonal of) the confusion matrix:
 
     - `mi`: condition present (`TRUE`) & decision negative (`FALSE`)
     - `fa`: condition absent (`FALSE`) & decision positive (`TRUE`)
@@ -212,12 +218,26 @@ Thus, the terms "true" and "false" are sometimes ambiguous by switching their re
 When used to denote the four essential frequencies (e.g., describing `mi` as "false negatives" and `cr` as "true negatives") the terms refer to the correspondence of a decision to the condition, rather than to their condition. To avoid this source of confusion, we prefer the terms `mi` and `cr` over "false negatives"\ (FN) and "true negatives"\ (TN), respectively, but offer both options as pre-defined lists of text labels (see `txt_org` and `txt_TF`).  
 
 2. Beware of alternative terms for `dec_cor` and `dec_err`:  
-Similarly, it may be tempting to refer to instances of `dec_cor` and `dec_err` as "true decisions" and "false decisions". However, this would also invite conceptual confusion, as "true decisions" would include `cond_false` cases (`cr` or TN cases) and "false decisions" would include `cond_true` cases (`mi` or FN cases). Again, we prefer the less ambiguous terms "correct decisions" vs. "erroneous decisions". 
+Similarly, it may be tempting to refer to instances of `dec_cor` and `dec_err` as "true decisions" and "false decisions". 
+However, this would also invite conceptual confusion, as "true decisions" would include `cond_false` cases (`cr` or TN cases) and "false decisions" would include `cond_true` cases (`mi` or FN cases). 
+Again, we prefer the less ambiguous terms "correct decisions" vs. "erroneous decisions". 
+
+<!-- Note: Correspondence interpretation of the 2x2 diagonal -->
+
+#### On diagonal correspondence 
+
+Importantly, the meaning of "correspondence" and the cells in the diagonals of the 2x2 matrix depend on the semantics of the rows and columns. 
+For instance, when the rows represent real outcomes (e.g., of a clinical trial or vaccination study), the diagonal no longer represents "accuracy" in the same sense as in a diagnostic 2x2 matrix (where the decision rows aim to accurately describe or predict the values of the condition columns). 
+(Due to this flexibility in semantic interpretations, visualizations of **riskyr** scenarios often require different text labels and color schemes.)
+
+<!-- +++ here now +++  -->
 
 
 ## Accuracy metrics
 
-The perspective of accuracy raises an important question: How good is some decision process (e.g., a clinical judgment or some diagnostic test) in capturing the true state of the condition? Different accuracy metrics provide different answers to this question, but share a common goal ---\ measuring decision performance by capturing the correspondence of decisions to conditions in some quantitative fashion.^[It is convenient to think of accuracy metrics as _outcomes_ of the confusion table. However, when designing tests or decision algorithms, accuracy measures also serve as inputs that are to be maximized by some process (see Phillips et al., 2017, for examples).]
+The perspective of accuracy raises an important question: 
+How good is some decision process (e.g., a clinical judgment or some diagnostic test) in capturing the true state of the condition? Different accuracy metrics provide different answers to this question, but share a common goal ---\ measuring decision performance by capturing the correspondence of decisions to conditions in some quantitative fashion.^[It is convenient to think of accuracy metrics as _outcomes_ of the confusion table. 
+However, when designing tests or decision algorithms, accuracy measures also serve as inputs that are to be maximized by some process (see Phillips et al., 2017, for examples).]
 
 While all accuracy metrics quantify the relationship between correct and erroneous decisions, different metrics emphasize different aspects or serve different purposes. We distinguish between specific and general metrics.
 
