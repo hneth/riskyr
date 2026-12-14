@@ -2,9 +2,9 @@
 
 Behold the aptly named “confusion matrix”:
 
-|  | Condition |  |  |  |
+|  | Condition/Truth |  |  |  |
 |---:|:--:|:--:|:--:|:--:|
-| **Decision** | present (`TRUE`): | absent (`FALSE`): | Sum: | \(b\) by decision: |
+| **Decision/Outcome** | present (`TRUE`): | absent (`FALSE`): | Sum: | \(b\) by decision: |
 | positive (‘`TRUE`’): | `hi` | `fa` | `dec_pos` | `PPV` = `hi`/`dec_pos` |
 | negative (‘`FALSE`’): | `mi` | `cr` | `dec_neg` | `NPV` = `cr`/`dec_neg` |
 | Sum: | `cond_true` | `cond_false` | `N` | `prev` = `cond_true`/`N` |
@@ -34,9 +34,9 @@ four possible categories that result from combining the two binary
 variables (e.g., the condition and decision of each case) with each
 other. This sounds more complicated than it is:
 
-|                       |     Condition     |                   |
+|                       |  Condition/Truth  |                   |
 |----------------------:|:-----------------:|:-----------------:|
-|          **Decision** | present (`TRUE`): | absent (`FALSE`): |
+|  **Decision/Outcome** | present (`TRUE`): | absent (`FALSE`): |
 |  positive (‘`TRUE`’): |       `hi`        |       `fa`        |
 | negative (‘`FALSE`’): |       `mi`        |       `cr`        |
 
@@ -109,12 +109,12 @@ matrix):
 To reflect these two perspectives in the confusion matrix, we only need
 to add the sums of columns (i.e., by condition) and rows (by decision):
 
-|                     |     Condition     |                   |           |     |
-|--------------------:|:-----------------:|:-----------------:|:---------:|:---:|
-|        **Decision** | present (`TRUE`): | absent (`FALSE`): |   Sum:    |     |
-|  positive (`TRUE`): |       `hi`        |       `fa`        | `dec_pos` |     |
-| negative (`FALSE`): |       `mi`        |       `cr`        | `dec_neg` |     |
-|                Sum: |    `cond_true`    |   `cond_false`    |    `N`    |     |
+|                      |  Condition/Truth  |                   |           |     |
+|---------------------:|:-----------------:|:-----------------:|:---------:|:---:|
+| **Decision/Outcome** | present (`TRUE`): | absent (`FALSE`): |   Sum:    |     |
+|   positive (`TRUE`): |       `hi`        |       `fa`        | `dec_pos` |     |
+|  negative (`FALSE`): |       `mi`        |       `cr`        | `dec_neg` |     |
+|                 Sum: |    `cond_true`    |   `cond_false`    |    `N`    |     |
 
 An third perspective is provided by considering the diagonals of the 2x2
 matrix. In many semantic domains, the diagonals denote the *accuracy* of
@@ -150,7 +150,7 @@ matrix), nor can it be answered by only considering each individual’s
 decision (i.e., the rows of the matrix). Instead, answering the question
 about accuracy requires that the other dimensions have been determined
 and then considering the *correspondence* between condition and
-decision. Checking the correspondence between rows and columns for the
+decision. Checking the *correspondence* between rows and columns for the
 four essential frequencies yields an important insight: The confusion
 matrix contains *two* types of correct decisions and *two* types of
 errors:
@@ -234,6 +234,18 @@ pre-defined lists of text labels (see `txt_org` and `txt_TF`).
     would include `cond_true` cases (`mi` or FN cases). Again, we prefer
     the less ambiguous terms “correct decisions” vs. “erroneous
     decisions”.
+
+#### On diagonal correspondence
+
+Importantly, the meaning of “correspondence” and the cells in the
+diagonals of the 2x2 matrix depend on the semantics of the rows and
+columns. For instance, when the rows represent real outcomes (e.g., of a
+clinical trial or vaccination study), the diagonal no longer represents
+“accuracy” in the same sense as in a diagnostic 2x2 matrix (where the
+decision rows aim to accurately describe or predict the values of the
+condition columns). (Due to this flexibility in semantic
+interpretations, visualizations of **riskyr** scenarios often require
+different text labels and color schemes.)
 
 ## Accuracy metrics
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## riskyr 0.6.0.9006
+## riskyr 0.6.0.9007
 
 ![riskyr
 cube](https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png)
@@ -589,4 +589,4 @@ theoretical background:
 
 ------------------------------------------------------------------------
 
-\[`NEWS.md` updated on 2026-12-08.\]
+\[`NEWS.md` updated on 2026-12-14.\]

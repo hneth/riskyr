@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riskyr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.6.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,7 @@
                         <h4 data-toc-skip class="author">Hansjörg Neth,
 SPDS, uni.kn</h4>
             
-            <h4 data-toc-skip class="date">2026-12-08</h4>
+            <h4 data-toc-skip class="date">2026-12-14</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/hneth/riskyr/blob/master/vignettes/C_confusion_matrix.Rmd" class="external-link"><code>vignettes/C_confusion_matrix.Rmd</code></a></small>
       <div class="d-none name"><code>C_confusion_matrix.Rmd</code></div>
@@ -76,24 +76,24 @@ SPDS, uni.kn</h4>
     
     
 <p>Behold the aptly named “confusion matrix”:</p>
-<table style="width:100%;" class="table">
+<table class="table">
 <colgroup>
-<col width="21%">
-<col width="19%">
-<col width="19%">
-<col width="19%">
-<col width="19%">
+<col width="24%">
+<col width="18%">
+<col width="18%">
+<col width="18%">
+<col width="18%">
 </colgroup>
 <thead><tr class="header">
 <th align="right"></th>
-<th align="center">Condition</th>
+<th align="center">Condition/Truth</th>
 <th align="center"></th>
 <th align="center"></th>
 <th align="center"></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right"><strong>Decision</strong></td>
+<td align="right"><strong>Decision/Outcome</strong></td>
 <td align="center">present (<code>TRUE</code>):</td>
 <td align="center">absent (<code>FALSE</code>):</td>
 <td align="center">Sum:</td>
@@ -169,12 +169,12 @@ for a more detailed account).</p>
 
 ## Terminology
 
-|              | 'cols' |          |       |          |            
-| ----------:  |:--------:|:--------:|:--------:|:--------:|              
+|               | 'cols' |          |       |          |            
+| ------------: |:--------:|:--------:|:--------:|:--------:|              
 | `rows` | left (`TRUE`):      | right (`FALSE`):     |     Sum:  |  (b) by decision: |  
-| top (`TRUE`):   | `tl`         | `tr`         | `t` | `ptl` = `tl`/`t`  `ptr` = `tr`/`t` |
+| top (`TRUE`): | `tl`         | `tr`         | `t` | `ptl` = `tl`/`t`  `ptr` = `tr`/`t` |
 | bottom (`FALSE`):  | `bl`       | `br`      | `b` | `NPV` = `cr`/`dec_neg` |
-|      Sum:    | `l`  | `r` |       `N` |         `pl` =  `nl`/`N`     |
+|      Sum:     | `l`  | `r` |       `N` |         `pl` =  `nl`/`N`     |
 | (a) by condition  | `ptl` = `tl`/`l` `pbl` = `bl`/`l`   | `spec` = `cr`/`cond_false` | `pt` = `nt`/`N` |  `acc` = `dec_cor`/`N` = (`hi`+`cr`)/`N` |
 
 -->
@@ -189,12 +189,12 @@ other. This sounds more complicated than it is:</p>
 <table class="table">
 <thead><tr class="header">
 <th align="right"></th>
-<th align="center">Condition</th>
+<th align="center">Condition/Truth</th>
 <th align="center"></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right"><strong>Decision</strong></td>
+<td align="right"><strong>Decision/Outcome</strong></td>
 <td align="center">present (<code>TRUE</code>):</td>
 <td align="center">absent (<code>FALSE</code>):</td>
 </tr>
@@ -287,16 +287,23 @@ the confusion matrix):</p>
 need to add the sums of columns (i.e., by condition) and rows (by
 decision):</p>
 <table class="table">
+<colgroup>
+<col width="25%">
+<col width="18%">
+<col width="18%">
+<col width="23%">
+<col width="13%">
+</colgroup>
 <thead><tr class="header">
 <th align="right"></th>
-<th align="center">Condition</th>
+<th align="center">Condition/Truth</th>
 <th align="center"></th>
 <th align="center"></th>
 <th align="center"></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right"><strong>Decision</strong></td>
+<td align="right"><strong>Decision/Outcome</strong></td>
 <td align="center">present (<code>TRUE</code>):</td>
 <td align="center">absent (<code>FALSE</code>):</td>
 <td align="center">Sum:</td>
@@ -373,10 +380,10 @@ columns of the matrix), nor can it be answered by only considering each
 individual’s decision (i.e., the rows of the matrix). Instead, answering
 the question about accuracy requires that the other dimensions have been
 determined and then considering the <em>correspondence</em> between
-condition and decision. Checking the correspondence between rows and
-columns for the four essential frequencies yields an important insight:
-The confusion matrix contains <em>two</em> types of correct decisions
-and <em>two</em> types of errors:</p>
+condition and decision. Checking the <em>correspondence</em> between
+rows and columns for the four essential frequencies yields an important
+insight: The confusion matrix contains <em>two</em> types of correct
+decisions and <em>two</em> types of errors:</p>
 <ul>
 <li>
 <p>A decision is <em>correct</em>, when it corresponds to the
@@ -478,6 +485,21 @@ as “true decisions” would include <code>cond_false</code> cases
 prefer the less ambiguous terms “correct decisions” vs. “erroneous
 decisions”.</li>
 </ol>
+<!-- Note: Correspondence interpretation of the 2x2 diagonal -->
+</div>
+<div class="section level4">
+<h4 id="on-diagonal-correspondence">On diagonal correspondence<a class="anchor" aria-label="anchor" href="#on-diagonal-correspondence"></a>
+</h4>
+<p>Importantly, the meaning of “correspondence” and the cells in the
+diagonals of the 2x2 matrix depend on the semantics of the rows and
+columns. For instance, when the rows represent real outcomes (e.g., of a
+clinical trial or vaccination study), the diagonal no longer represents
+“accuracy” in the same sense as in a diagnostic 2x2 matrix (where the
+decision rows aim to accurately describe or predict the values of the
+condition columns). (Due to this flexibility in semantic
+interpretations, visualizations of <strong>riskyr</strong> scenarios
+often require different text labels and color schemes.)</p>
+<!-- +++ here now +++  -->
 </div>
 </div>
 </div>
