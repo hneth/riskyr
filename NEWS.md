@@ -1,5 +1,5 @@
 
-# riskyr 0.6.0.9006
+# riskyr 0.6.0.9007
 
 <!-- riskyr cube logo: --> 
 <img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
@@ -434,6 +434,6 @@ Perspectives on the 2x2 matrix: Solving semantically distinct problems based on 
 
 ---------- 
 
-[`NEWS.md` updated on 2026-12-08.]
+[`NEWS.md` updated on 2026-12-14.]
 
 <!-- eof -->
